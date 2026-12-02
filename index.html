@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أفانين | لوحات بدوية مودرن على كانفاس أصلي</title>
+    <meta
+      name="description"
+      content="من روح الصحراء إلى جدرانك. لوحات كانفاس أصلية مستوحاة من تراث مطروح ونقوش السدو، معاينة قبل الاستلام وتوصيل لكل محافظات مصر."
+    />
+    <!-- Favicon SVG matching the geometric brand identity -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='8' fill='%230F1E36'/%3E%3Crect x='18' y='4.5' width='19' height='19' rx='2' transform='rotate(45 18 4.5)' stroke='%23FF6B2C' stroke-width='2.2'/%3E%3Crect x='18' y='9' width='12.7' height='12.7' rx='1' transform='rotate(45 18 9)' stroke='%23F3E5AB' stroke-width='1.5'/%3E%3Cpath d='M18 13L23 18L18 23L13 18L18 13Z' fill='%23FF6B2C'/%3E%3C/svg%3E"
+    />
+    <!-- Open Graph & Social Sharing Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:site_name" content="أفانين" />
+    <meta property="og:title" content="أفانين | لوحات بدوية مودرن على كانفاس أصلي" />
+    <meta
+      property="og:description"
+      content="من روح الصحراء إلى جدرانك. لوحات كانفاس أصلية مستوحاة من تراث مطروح ونقوش السدو، معاينة كاملة قبل الدفع وتوصيل لكل محافظات مصر."
+    />
+    <meta
+      property="og:image"
+      content="https://res.cloudinary.com/dyhlzplzb/image/upload/v1796090503/upscalemedia-transformed_1_nfozsq.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="أفانين | لوحات بدوية مودرن على كانفاس أصلي" />
+    <meta
+      name="twitter:description"
+      content="لوحات تحمل بين تفاصيلها سحر التراث العربي وجمال الأصالة · معاينة قبل الدفع وتوصيل لجميع محافظات مصر."
+    />
+    <meta
+      name="twitter:image"
+      content="https://res.cloudinary.com/dyhlzplzb/image/upload/v1796090503/upscalemedia-transformed_1_nfozsq.jpg"
+    />
+    <!-- Preload hero visual for instant first paint -->
+    <link
+      rel="preload"
+      as="image"
+      href="https://res.cloudinary.com/dyhlzplzb/image/upload/v1796090503/upscalemedia-transformed_1_nfozsq.jpg"
+      fetchpriority="high"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="store.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <!-- =========================================================
+         ISOLATED STICKY NAVBAR
+         ========================================================= -->
+    <header class="navbar ios-glass-navy">
+      <div class="container navbar-inner">
+        <a href="#hero" data-nav-home="hero" class="brand-link" aria-label="أفـــانـيـن - الرئيسية">
+          <svg viewBox="0 0 36 36" fill="none" class="brand-icon" aria-hidden="true">
+            <rect x="18" y="2.5" width="21.9" height="21.9" rx="2" transform="rotate(45 18 2.5)" stroke="#FF6B2C" stroke-width="2.2" />
+            <rect x="18" y="7.8" width="14.4" height="14.4" rx="1" transform="rotate(45 18 7.8)" stroke="#F3E5AB" stroke-width="1.6" />
+            <path d="M18 12.5L23.5 18L18 23.5L12.5 18L18 12.5Z" fill="#FF6B2C" />
+            <circle cx="18" cy="18" r="1.8" fill="#0F1E36" />
+          </svg>
+          <span class="brand-text">أفـــانـيـن</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <a href="#featured-triptych" data-nav-home="featured-triptych" class="nav-link">قافلة الإبل (3 قطع)</a>
+          <a href="#catalog" data-nav-home="catalog" class="nav-link">اللوحات</a>
+          <a href="#reels" data-nav-home="reels" class="nav-link">من بيوت عملائنا</a>
+          <button type="button" class="nav-link" data-open-custom>مقاس خاص</button>
+          <button type="button" class="nav-link" data-open-track>تتبع طلبك</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="open-cart-btn" class="nav-icon-btn" aria-label="صفحة سلة المشتريات (0 قطع)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span id="cart-badge" class="cart-badge tabular-nums" hidden>0</span>
+          </button>
+
+          <button type="button" id="open-menu-btn" class="nav-icon-btn" aria-label="فتح القائمة الجانبية">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- =========================================================
+           PRIMARY STOREFRONT VIEW (#view-home)
+           ========================================================= -->
+      <div id="view-home" class="page-view">
+        <!-- =========================================================
+             SECTION 1: INDEPENDENT KINETIC HERO SECTION
+             ========================================================= -->
+        <section id="hero" class="hero-section">
+          <div class="top-desert-backdrop" aria-hidden="true">
+            <svg class="sadu-pattern-bg">
+              <defs>
+                <pattern id="sadu-hero-pattern" width="56" height="56" patternUnits="userSpaceOnUse">
+                  <path d="M28 4L52 28L28 52L4 28L28 4Z" fill="none" stroke="#F3E5AB" stroke-width="1.2" />
+                  <path d="M28 13L43 28L28 43L13 28L28 13Z" fill="none" stroke="#F3E5AB" stroke-width="1" />
+                  <path d="M28 22L34 28L28 34L22 28L28 22Z" fill="#F3E5AB" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#sadu-hero-pattern)" />
+            </svg>
+
+            <div class="desert-motion-layer">
+              <span class="desert-star" style="top:8%;right:12%;width:3px;height:3px;animation-delay:0s;"></span>
+              <span class="desert-star" style="top:13%;right:28%;width:2px;height:2px;animation-delay:0.8s;"></span>
+              <span class="desert-star" style="top:6%;right:46%;width:3.5px;height:3.5px;animation-delay:1.5s;"></span>
+              <span class="desert-star" style="top:17%;right:62%;width:2.5px;height:2.5px;animation-delay:0.4s;"></span>
+              <span class="desert-star" style="top:10%;right:78%;width:3px;height:3px;animation-delay:1.9s;"></span>
+              <span class="desert-star" style="top:21%;right:89%;width:2px;height:2px;animation-delay:1.1s;"></span>
+
+              <span class="desert-shooting-star"></span>
+
+              <div class="desert-sun-orbit">
+                <div class="desert-sun-core"></div>
+                <svg viewBox="0 0 240 240" fill="none" class="desert-sun-spin">
+                  <circle cx="120" cy="120" r="108" stroke="#F3E5AB" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 8" />
+                  <circle cx="120" cy="120" r="84" stroke="#FF6B2C" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="12 6" />
+                  <rect x="120" y="36" width="118.8" height="118.8" transform="rotate(45 120 36)" stroke="#F3E5AB" stroke-opacity="0.16" stroke-width="1" />
+                  <rect x="120" y="52" width="96.2" height="96.2" transform="rotate(45 120 52)" stroke="#FF6B2C" stroke-opacity="0.22" stroke-width="1" />
+                </svg>
+              </div>
+
+              <span class="desert-sand-mote" style="top:32%;width:4px;height:4px;animation-delay:0s;animation-duration:11s;"></span>
+              <span class="desert-sand-mote" style="top:44%;width:3px;height:3px;animation-delay:-3s;animation-duration:14s;"></span>
+              <span class="desert-sand-mote" style="top:56%;width:5px;height:5px;animation-delay:-6s;animation-duration:12s;"></span>
+
+              <svg viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none" class="desert-bg-dune">
+                <path d="M0 140C210 86 420 175 690 120C950 68 1190 155 1440 96V220H0V140Z" fill="#1B3156" />
+                <path d="M0 165C260 125 510 198 820 148C1090 105 1290 165 1440 138" stroke="#FF6B2C" stroke-opacity="0.38" stroke-width="1.6" />
+              </svg>
+
+              <svg viewBox="0 0 1440 320" fill="none" preserveAspectRatio="none" class="desert-wind-flow">
+                <path d="M-60 220C220 150 480 260 760 190C1040 120 1260 210 1520 145" stroke="#F3E5AB" stroke-width="1.5" stroke-dasharray="10 10" />
+                <path d="M-40 265C260 210 540 295 860 230C1140 170 1320 245 1540 195" stroke="#FF6B2C" stroke-width="1.2" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-glow" aria-hidden="true"></div>
+
+          <div class="container hero-stack">
+            <p class="hero-kicker">تراث مطروح والصحراء المصرية · برؤية فنية معاصرة</p>
+            <h1 class="hero-headline text-balance">
+              <span class="word-mask"><span class="word-reveal" style="animation-delay:0.04s">من</span></span>
+              <span class="word-mask"><span class="word-reveal" style="animation-delay:0.1s">روح</span></span>
+              <span class="word-mask"><span class="word-reveal" style="animation-delay:0.16s">الصحراء...</span></span>
+              <span class="word-mask"><span class="word-reveal" style="animation-delay:0.22s">إلى</span></span>
+              <span class="word-mask"><span class="word-reveal word-accent" style="animation-delay:0.28s">جدرانك</span></span>
+            </h1>
+            <p class="hero-subtitle">
+              لوحات تحمل بين تفاصيلها سحر التراث العربي وجمال الأصالة
+            </p>
+
+            <div class="hero-showcase-wrap">
+              <div class="hero-standalone-frame">
+                <img
+                  src="https://res.cloudinary.com/dyhlzplzb/image/upload/v1796090503/upscalemedia-transformed_1_nfozsq.jpg"
+                  alt="لوحة فنية مستوحاة من روح الصحراء والتراث العربي"
+                  class="hero-standalone-img"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="#featured-triptych" class="btn-primary-cta cta-shimmer">
+                <span>اختار لوحتك دلوقتي</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 7 7 17" />
+                  <path d="M17 17H7V7" />
+                </svg>
+              </a>
+              <button type="button" class="btn-glass-cta ios-glass-light" data-open-custom>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F3E5AB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+                </svg>
+                <span>اطلب مقاس أو تصميم خاص</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="bottom-desert-backdrop" aria-hidden="true">
+            <svg class="sadu-pattern-bg">
+              <rect width="100%" height="100%" fill="url(#sadu-hero-pattern)" />
+            </svg>
+
+            <div class="desert-motion-layer">
+              <div class="desert-sun-orbit" style="top:auto;bottom:-4rem;opacity:0.32;">
+                <div class="desert-sun-core"></div>
+                <svg viewBox="0 0 240 240" fill="none" class="desert-sun-spin">
+                  <circle cx="120" cy="120" r="108" stroke="#F3E5AB" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="6 8" />
+                  <circle cx="120" cy="120" r="84" stroke="#FF6B2C" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="12 6" />
+                  <rect x="120" y="36" width="118.8" height="118.8" transform="rotate(45 120 36)" stroke="#F3E5AB" stroke-opacity="0.16" stroke-width="1" />
+                </svg>
+              </div>
+
+              <span class="desert-sand-mote" style="top:28%;width:4px;height:4px;animation-delay:-1s;animation-duration:12s;"></span>
+              <span class="desert-sand-mote desert-sand-mote--orange" style="top:46%;width:3.5px;height:3.5px;animation-delay:-4s;animation-duration:14s;"></span>
+              <span class="desert-sand-mote" style="top:64%;width:4.5px;height:4.5px;animation-delay:-7s;animation-duration:11s;"></span>
+              <span class="desert-sand-mote desert-sand-mote--orange" style="top:78%;width:3px;height:3px;animation-delay:-2.5s;animation-duration:15s;"></span>
+
+              <svg viewBox="0 0 1440 220" fill="none" preserveAspectRatio="none" class="desert-bg-dune" style="bottom:2.2rem;opacity:0.55;">
+                <path d="M0 140C210 86 420 175 690 120C950 68 1190 155 1440 96V220H0V140Z" fill="#1B3156" />
+                <path d="M0 165C260 125 510 198 820 148C1090 105 1290 165 1440 138" stroke="#FF6B2C" stroke-opacity="0.45" stroke-width="1.8" />
+              </svg>
+
+              <svg viewBox="0 0 1440 320" fill="none" preserveAspectRatio="none" class="desert-wind-flow" style="bottom:3rem;opacity:0.35;">
+                <path d="M-60 220C220 150 480 260 760 190C1040 120 1260 210 1520 145" stroke="#F3E5AB" stroke-width="1.6" stroke-dasharray="10 10" />
+                <path d="M-40 265C260 210 540 295 860 230C1140 170 1320 245 1540 195" stroke="#FF6B2C" stroke-width="1.3" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="dunes-transition" aria-hidden="true">
+            <svg viewBox="0 0 1440 130" fill="none" preserveAspectRatio="none" class="dunes-svg">
+              <path d="M0 54C185 18 350 94 560 72C790 48 970 12 1210 48C1315 64 1390 66 1440 54V130H0V54Z" fill="#FF6B2C" fill-opacity="0.9" class="dune-ridge-back" />
+              <path d="M0 78C230 112 430 34 690 58C950 82 1170 28 1440 72V130H0V78Z" fill="#F3E5AB" class="dune-ridge-mid" />
+              <path d="M0 102C280 76 520 122 810 96C1060 74 1270 108 1440 90V130H0V102Z" fill="#FAF6EE" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: INFINITE KINETIC RTL MARQUEE
+             ========================================================= -->
+        <div id="marquee" class="marquee-bar" aria-label="مميزات المتجر والعروض">
+          <div class="animate-marquee-rtl">
+            <div class="marquee-group">
+              <span class="marquee-item">★ معاينة كاملة للوحة قبل الدفع</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep" aria-hidden="true"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+              <span class="marquee-item">★ دفع عند الاستلام (كاش)</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep" aria-hidden="true"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+              <span class="marquee-item">★ تغليف محمي ضد الكسر</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep" aria-hidden="true"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+              <span class="marquee-item">★ تنفيذ مقاسات خاصة حسب طلبك</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep" aria-hidden="true"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="marquee-item">★ معاينة كاملة للوحة قبل الدفع</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+              <span class="marquee-item">★ دفع عند الاستلام (كاش)</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+              <span class="marquee-item">★ تغليف محمي ضد الكسر</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+              <span class="marquee-item">★ تنفيذ مقاسات خاصة حسب طلبك</span>
+              <svg viewBox="0 0 16 16" fill="none" class="sadu-sep"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             STANDALONE EXCLUSIVE 3-PIECE PRODUCT SECTION (#featured-triptych)
+             ========================================================= -->
+        <section id="featured-triptych" class="featured-triptych-section" style="scroll-margin-top:3.9rem;">
+          <div class="container" style="position:relative;z-index:10;">
+            <div class="catalog-top-bar" style="margin-bottom:1.15rem;">
+              <div>
+                <p class="section-kicker">إصدار حصري متكامل للمساحات الواسعة</p>
+                <h2 class="section-title">المنتج الوحيد الـ 3 قطع</h2>
+              </div>
+            </div>
+
+            <div id="standalone-triptych-mount"></div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: INDEPENDENT CATALOG SECTION (#catalog)
+             ========================================================= -->
+        <section id="catalog" class="catalog-section" style="scroll-margin-top:3.9rem;">
+          <div class="desert-motion-layer" aria-hidden="true">
+            <svg viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none" class="desert-wind-flow desert-wind-flow--section">
+              <path d="M-80 180C220 90 480 250 780 150C1060 55 1290 195 1520 120" stroke="#FF6B2C" stroke-width="2" />
+              <path d="M-80 245C250 175 520 310 840 215C1130 130 1320 255 1520 185" stroke="#0F1E36" stroke-width="1.4" stroke-dasharray="8 10" />
+            </svg>
+          </div>
+
+          <div class="container" style="position:relative;z-index:10;">
+            <div class="catalog-top-bar">
+              <div>
+                <p class="section-kicker">اختار المقاس المناسب واطلب فوراً</p>
+                <h2 class="section-title">لوحات جاهزة للتوصيل</h2>
+                <p class="section-subtitle">
+                  اسحب يمين وشمال لاختيار اللوحة والمقاس المناسب لمساحتك
+                </p>
+              </div>
+            </div>
+
+            <div class="catalog-controls-row">
+              <div id="filter-tabs" class="filter-tabs no-scrollbar" role="tablist" aria-label="تصفية اللوحات"></div>
+
+              <div class="carousel-arrows" aria-label="تحريك عرض اللوحات">
+                <button type="button" id="catalog-prev-btn" class="carousel-arrow-btn" aria-label="اللوحة السابقة">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+                <button type="button" id="catalog-next-btn" class="carousel-arrow-btn" aria-label="اللوحة التالية">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Horizontal Snap-Scroll Track -->
+            <div id="catalog-track" data-testid="product-carousel" class="products-carousel no-scrollbar"></div>
+          </div>
+
+          <!-- Smooth Vertical Gradient Transition into Section 4 (#reels) -->
+          <div class="section-smooth-gradient" aria-hidden="true"></div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: INDEPENDENT CUSTOMER REELS SECTION (#reels)
+             ========================================================= -->
+        <section id="reels" class="reels-section">
+          <div class="desert-motion-layer" aria-hidden="true">
+            <svg viewBox="0 0 1440 420" fill="none" preserveAspectRatio="none" class="desert-wind-flow desert-wind-flow--section">
+              <path d="M-80 180C220 90 480 250 780 150C1060 55 1290 195 1520 120" stroke="#F3E5AB" stroke-width="2" />
+              <path d="M-80 245C250 175 520 310 840 215C1130 130 1320 255 1520 185" stroke="#FF6B2C" stroke-width="1.4" stroke-dasharray="8 10" />
+            </svg>
+            <span class="desert-sand-mote" style="top:20%;width:4px;height:4px;opacity:0.4;animation-duration:13s;"></span>
+            <span class="desert-sand-mote" style="top:72%;width:4px;height:4px;opacity:0.35;animation-delay:-5s;animation-duration:15s;"></span>
+          </div>
+
+          <div class="container" style="position:relative;z-index:10;">
+            <div class="bento-header">
+              <div>
+                <p class="section-kicker">تجارب حقيقية في بيوت مصرية</p>
+                <h2 class="section-title" style="color:#ffffff;">من بيوت عملائنا</h2>
+              </div>
+              <p class="section-subtitle" style="color:rgba(255,255,255,0.82);">
+                اسحب وشوف شكل اللوحات بعد التركيب والتغليف قبل الاستلام
+              </p>
+            </div>
+
+            <div id="reels-row" class="reels-row no-scrollbar"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =========================================================
+           DEDICATED PRODUCT DETAILS PAGE (#view-product)
+           ========================================================= -->
+      <section id="view-product" class="page-view page-section-vanilla" aria-label="صفحة تفاصيل اللوحة" hidden></section>
+
+      <!-- =========================================================
+           DEDICATED SHOPPING CART PAGE (#view-cart)
+           ========================================================= -->
+      <section id="view-cart" class="page-view page-section-vanilla" aria-label="صفحة سلة المشتريات" hidden></section>
+
+      <!-- =========================================================
+           DEDICATED CHECKOUT PAGE (#view-checkout)
+           ========================================================= -->
+      <section id="view-checkout" class="page-view page-section-vanilla" aria-label="صفحة إتمام الطلب والدفع" hidden></section>
+
+      <!-- =========================================================
+           DEDICATED CUSTOM DIMENSIONS PAGE (#view-custom)
+           ========================================================= -->
+      <section id="view-custom" class="page-view page-section-vanilla" aria-label="صفحة طلب مقاس خاص" hidden></section>
+
+      <!-- =========================================================
+           DEDICATED ORDER TRACKING PAGE (#view-track)
+           ========================================================= -->
+      <section id="view-track" class="page-view page-section-vanilla" aria-label="صفحة تتبع الطلب" hidden></section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 5: ISOLATED FOOTER WITH VORTX DEV LINK
+         ========================================================= -->
+    <footer class="site-footer">
+      <svg class="sadu-pattern-bg sadu-pattern-bg--footer" aria-hidden="true">
+        <rect width="100%" height="100%" fill="url(#sadu-hero-pattern)" />
+      </svg>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-link">
+              <svg viewBox="0 0 36 36" fill="none" class="brand-icon" aria-hidden="true">
+                <rect x="18" y="2.5" width="21.9" height="21.9" rx="2" transform="rotate(45 18 2.5)" stroke="#FF6B2C" stroke-width="2.2" />
+                <rect x="18" y="7.8" width="14.4" height="14.4" rx="1" transform="rotate(45 18 7.8)" stroke="#F3E5AB" stroke-width="1.6" />
+                <path d="M18 12.5L23.5 18L18 23.5L12.5 18L18 12.5Z" fill="#FF6B2C" />
+                <circle cx="18" cy="18" r="1.8" fill="#0F1E36" />
+              </svg>
+              <span class="brand-text">أفـــانـيـن</span>
+            </div>
+            <p style="margin-top:0.75rem;font-size:0.875rem;line-height:1.7;color:rgba(255,255,255,0.76);max-width:22rem;">
+              أول براند مصري متخصص في لوحات الكانفاس البدوية المودرن، نجمع بين دفء الصحراء وفخامة الديكور المعاصر.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">روابط سريعة</h3>
+            <ul class="footer-list">
+              <li><a href="#featured-triptych" data-nav-home="featured-triptych">لوحة قافلة الإبل (3 قطع)</a></li>
+              <li><a href="#catalog" data-nav-home="catalog">اللوحات</a></li>
+              <li><a href="#reels" data-nav-home="reels">آراء وصور عملائنا</a></li>
+              <li><button type="button" class="footer-link-btn" data-open-cart>سلة المشتريات</button></li>
+              <li><button type="button" class="footer-link-btn" data-open-custom>طلب مقاس خاص</button></li>
+              <li><button type="button" class="footer-link-btn" data-open-track>تتبع حالة طلبك</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p style="margin:0;">© 2026 أفـــانـيـن · صُنع بشغف في مصر</p>
+          <a
+            href="https://wa.me/201129268929?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20VORTX%20DEV%D8%8C%20%D8%B4%D9%81%D8%AA%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%A3%D9%81%D9%80%D9%80%D9%80%D8%A7%D9%86%D9%80%D9%8A%D9%80%D9%86%20%D9%88%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D9%88%D9%82%D8%B9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dev-credit-link"
+            aria-label="تواصل مع VORTX DEV عبر واتساب"
+          >
+            <span>تم التطوير بواسطة</span>
+            <span class="dev-credit-brand" dir="ltr">VORTX DEV</span>
+            <span class="dev-credit-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="menu-overlay" class="modal-overlay modal-overlay--menu" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية" hidden>
+      <div class="modal-backdrop" data-close-overlay="menu"></div>
+      <nav class="menu-drawer">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.12);">
+            <span class="brand-text" style="font-size:1.65rem;">أفـــانـيـن</span>
+            <button type="button" data-close-overlay="menu" aria-label="إغلاق القائمة" class="nav-icon-btn">✕</button>
+          </div>
+          <ul style="list-style:none;margin:1.25rem 0 0;padding:0;display:flex;flex-direction:column;gap:0.4rem;">
+            <li><a href="#hero" data-nav-home="hero" data-close-overlay="menu" style="display:flex;min-height:46px;align-items:center;padding-inline:0.75rem;border-radius:0.75rem;font-weight:700;">الرئيسية</a></li>
+            <li><a href="#featured-triptych" data-nav-home="featured-triptych" data-close-overlay="menu" style="display:flex;min-height:46px;align-items:center;padding-inline:0.75rem;border-radius:0.75rem;font-weight:700;">قافلة الإبل (3 قطع)</a></li>
+            <li><a href="#catalog" data-nav-home="catalog" data-close-overlay="menu" style="display:flex;min-height:46px;align-items:center;padding-inline:0.75rem;border-radius:0.75rem;font-weight:700;">اللوحات</a></li>
+            <li><a href="#reels" data-nav-home="reels" data-close-overlay="menu" style="display:flex;min-height:46px;align-items:center;padding-inline:0.75rem;border-radius:0.75rem;font-weight:700;">من بيوت عملائنا</a></li>
+          </ul>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.625rem;border-top:1px solid rgba(255,255,255,0.12);padding-top:1.25rem;">
+          <button type="button" id="menu-track-btn" style="min-height:46px;border-radius:0.75rem;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);color:#ffffff;font-weight:700;cursor:pointer;">تتبع حالة طلبك</button>
+          <button type="button" id="menu-custom-btn" style="min-height:46px;border-radius:0.75rem;border:0;background:rgba(255,255,255,0.12);color:#F3E5AB;font-weight:700;cursor:pointer;">اطلب مقاس خاص</button>
+          <button type="button" id="menu-cart-btn" class="btn-orange-solid">صفحة سلة المشتريات</button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Reel Video Preview Modal -->
+    <div id="reel-overlay" class="modal-overlay modal-overlay--center" role="dialog" aria-modal="true" aria-label="فيديو من بيت عملائنا" hidden>
+      <div class="modal-backdrop" data-close-overlay="reel"></div>
+      <div id="reel-dialog-content" style="position:relative;z-index:10;width:100%;max-width:24rem;overflow:hidden;border-radius:1.5rem;background:#0F1E36;border:1px solid rgba(255,255,255,0.16);box-shadow:0 25px 50px rgba(0,0,0,0.5);"></div>
+    </div>
+    <script src="supabase-config.js"></script>
+    <script src="store.js"></script>
+  </body>
+</html>
