@@ -101,7 +101,6 @@
     return DEFAULT_PRODUCT_IMAGES[productId] || ARTWORKS_URI.camelCaravanTriptych;
   }
 
-  // Mutable live data arrays (aligned with DB defaults, hydrated live from Supabase)
   let GOVERNORATES = [
     { id: 'gov_cairo', name: 'القاهرة', shippingFee: 65, deliveryDays: '2–3 أيام عمل' },
     { id: 'gov_giza', name: 'الجيزة والشيخ زايد', shippingFee: 65, deliveryDays: '2–3 أيام عمل' },
@@ -219,7 +218,7 @@
       city: 'القاهرة',
       neighborhood: 'مصر الجديدة',
       duration: '0:34',
-      quote: 'طقم قافلة الإبل الثلاثي فخم جداً على الواقع وفعلاً عاينت اللوحات قبل الدفع.',
+      quote: 'طقم قافلة الإبل الثلاثي فخم جداً على الواقع وفعلاً عاينت اللوحات قبل الاستلام.',
       productId: 'prod_camel_set',
       sizeId: '150×60 سم',
       image: ARTWORKS_URI.camelCaravanTriptych,
@@ -255,8 +254,8 @@
     tiktokPixelId: '',
     heroSubtitle: 'لوحات تحمل بين تفاصيلها سحر التراث العربي وجمال الأصالة',
     marqueePhrases: [
-      'معاينة كاملة للوحة قبل الدفع',
-      'دفع عند الاستلام (كاش)',
+      'معاينة كاملة للوحة قبل الاستلام',
+      'تأكيد الطلب بعربون 50% والباقي عند الاستلام',
       'تغليف محمي ضد الكسر',
       'تنفيذ مقاسات خاصة حسب طلبك',
     ],
@@ -265,7 +264,7 @@
     depositWalletNumber: '01142463513',
     depositInstapayHandle: '',
     depositInstructions:
-      'حوّل 50% عربون لتأكيد الطلب عبر فودافون كاش أو إنستاباي وارفع إسكرين شوت التحويل، والباقي يُدفع عند الاستلام بعد المعاينة.',
+      'تأكيد الطلب يتم بتحويل ديبوزت 50% عبر فودافون كاش أو إنستاباي وإرفاق إسكرين شوت التحويل، والباقي يُدفع عند الاستلام بعد المعاينة الكاملة.',
     seoTitle: 'أفانين – لوحات بدوية مودرن على كانفاس أصلي',
     seoDescription:
       'من روح الصحراء إلى جدرانك. لوحات كانفاس أصلية مستوحاة من تراث مطروح ونقوش السدو، معاينة قبل الاستلام وتوصيل لكل محافظات مصر.',
@@ -275,10 +274,10 @@
   };
 
   const ORDER_TRACK_STEPS = [
-    { key: 'new', title: 'تم استلام الطلب', desc: 'وصل طلبك بنجاح وجاري مراجعته من فريق أفـــانـيـن.' },
-    { key: 'confirming', title: 'تم تأكيد الطلب', desc: 'تم تأكيد بيانات التوصيل وجاري تحويل اللوحة للتنفيذ.' },
+    { key: 'new', title: 'تم استلام الطلب', desc: 'وصل طلبك وإثبات تحويل الديبوزت وجاري المراجعة من فريق أفـــانـيـن.' },
+    { key: 'confirming', title: 'تم تأكيد الطلب', desc: 'تم تأكيد بيانات التوصيل والديبوزت وجاري تحويل اللوحة للتنفيذ.' },
     { key: 'preparing', title: 'جاري التجهيز والتغليف المحمي', desc: 'يتم شد الكانفاس على الشاسيه وتغليفه بطبقات حماية ضد الكسر.' },
-    { key: 'shipped', title: 'خرج للتوصيل مع المندوب', desc: 'شحنتك في الطريق إليك — يُسمح بالمعاينة الكاملة قبل الدفع.' },
+    { key: 'shipped', title: 'خرج للتوصيل مع المندوب', desc: 'شحنتك في الطريق إليك — يُسمح بالمعاينة الكاملة قبل سداد المتبقي.' },
     { key: 'delivered', title: 'تم التسليم بنجاح', desc: 'نتمنى أن تضيف اللوحة لمسة دافئة لمنزلك!' },
   ];
 
@@ -497,7 +496,6 @@
     };
   }
 
-  // Non-destructive initial cart load (preserves newly added DB products until hydration finishes)
   function loadCartFromStorage(strictCatalog = false) {
     try {
       const raw = window.localStorage.getItem(CART_STORAGE_KEY);
@@ -593,13 +591,9 @@
     if (trimmedAddress.length < 8) {
       errors.address = 'اكتب العنوان بالتفصيل (المنطقة، الشارع، رقم العمارة)';
     }
-    if (
-      form.paymentMethod === 'deposit_50' &&
-      liveStoreSettings.depositEnabled &&
-      !form.hasDepositProof
-    ) {
+    if (!form.hasDepositProof) {
       errors.depositProof =
-        'ارفع صورة إسكرين شوت تحويل العربون لتأكيد الطلب، أو اختار الدفع عند الاستلام (كاش)';
+        'ارفع صورة إسكرين شوت تحويل الديبوزت لتأكيد الطلب (مطلوب لإتمام الطلب)';
     }
 
     return {
@@ -909,7 +903,7 @@
       phone: '',
       governorateId: GOVERNORATES[0].id,
       address: '',
-      paymentMethod: 'cod', // 'cod' | 'deposit_50'
+      paymentMethod: 'deposit_50', // Mandatory 50% deposit
       depositMethod: 'vodafone_cash', // 'vodafone_cash' | 'instapay'
       depositProofDataUrl: '',
       depositProofBlob: null,
@@ -1122,7 +1116,6 @@
         });
         state.cardConfigs = nextConfigs;
 
-        // Reconcile stored cart strictly against live DB catalog now that hydration succeeded
         state.cart = loadCartFromStorage(true);
         saveCartToStorage(state.cart);
       }
@@ -1180,7 +1173,7 @@
             Array.isArray(s.marquee_phrases) && s.marquee_phrases.length > 0
               ? s.marquee_phrases
               : liveStoreSettings.marqueePhrases,
-          depositEnabled: s.deposit_enabled !== false,
+          depositEnabled: true,
           depositPercent: Math.max(1, Math.min(100, Number(s.deposit_percent) || 50)),
           depositWalletNumber: String(s.deposit_wallet_number || '').trim(),
           depositInstapayHandle: String(s.deposit_instapay_handle || '').trim(),
@@ -1194,9 +1187,7 @@
             String(s.seo_keywords || '').trim() || liveStoreSettings.seoKeywords,
           ogImageUrl: String(s.og_image_url || '').trim() || DEFAULT_OG_IMAGE,
         };
-        if (!liveStoreSettings.depositEnabled) {
-          state.checkout.paymentMethod = 'cod';
-        }
+        state.checkout.paymentMethod = 'deposit_50';
         ensureValidDepositChannel();
         applyStoreSettingsToDom();
         PixelTracker.init();
@@ -1247,7 +1238,6 @@
     const previousView = state.activeView;
     const previousProductId = state.selectedProductId;
 
-    // Clear previous completed receipt once customer leaves checkout
     if (previousView === 'checkout' && viewName !== 'checkout') {
       state.checkout.receipt = null;
     }
@@ -1392,6 +1382,7 @@
       key: getCartItemKey(payload.productId, payload.sizeId),
       quantity: safeQty,
     };
+    state.checkout.paymentMethod = 'deposit_50';
     state.checkout.galleryIndex = 0;
     state.checkout.galleryItemIndex = 0;
     state.checkout.receipt = null;
@@ -1566,7 +1557,7 @@
                 <span style="display:block;font-size:0.72rem;font-weight:700;color:rgba(15,30,54,0.62);">السعر الشامل للطقم</span>
                 <span class="art-live-price tabular-nums" style="font-size:1.55rem;font-weight:700;color:var(--navy-royal);">${escapeHtml(formatEgp(livePrice))}</span>
               </div>
-              <span class="art-preview-note">معاينة قبل الدفع</span>
+              <span class="art-preview-note">معاينة عند الاستلام</span>
             </div>
 
             <div class="art-card-btns">
@@ -1648,7 +1639,7 @@
           <div class="art-card-footer">
             <div class="art-price-row">
               <span class="art-live-price tabular-nums">${escapeHtml(formatEgp(livePrice))}</span>
-              <span class="art-preview-note">معاينة قبل الدفع</span>
+              <span class="art-preview-note">معاينة عند الاستلام</span>
             </div>
 
             <div class="art-card-btns">
@@ -1939,7 +1930,7 @@
             <span>العودة للوحات</span>
           </button>
           <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-            <span style="font-size:0.8rem;font-weight:700;color:rgba(15,30,54,0.65);">معاينة كاملة قبل الدفع للمندوب</span>
+            <span style="font-size:0.8rem;font-weight:700;color:rgba(15,30,54,0.65);">تأكيد الطلب بديبوزت ${liveStoreSettings.depositPercent}% والباقي عند الاستلام</span>
             <button type="button" class="page-back-btn" data-copy-product-link aria-label="نسخ رابط اللوحة المباشر" style="min-height:38px;padding:0.35rem 0.75rem;font-size:0.78rem;">
               <span>نسخ رابط اللوحة</span>
             </button>
@@ -2117,7 +2108,7 @@
               <span class="tabular-nums" style="font-size:1.25rem;font-weight:700;color:var(--terracotta);">${escapeHtml(formatEgp(summary.subtotal))}</span>
             </div>
             <p style="margin:0;font-size:0.78rem;color:rgba(15,30,54,0.65);">
-              تُحسب تكلفة الشحن في الخطوة التالية حسب محافظتك، ومتاح الدفع عند الاستلام أو تحويل عربون ${liveStoreSettings.depositPercent}% لتأكيد أسرع.
+              تُحسب تكلفة الشحن في الخطوة التالية حسب محافظتك، ويتم تأكيد الطلب بتحويل ديبوزت ${summary.depositPercent}% والباقي يُدفع عند الاستلام بعد المعاينة.
             </p>
             <button type="button" id="proceed-checkout-btn" class="btn-orange-solid" style="width:100%;min-height:50px;font-size:0.95rem;">
               إتمام الطلب الآن
@@ -2129,7 +2120,7 @@
   }
 
   /* =========================================================
-     DEDICATED CHECKOUT PAGE (#view-checkout — COD + 50% DEPOSIT)
+     DEDICATED CHECKOUT PAGE (#view-checkout — MANDATORY 50% DEPOSIT)
      ========================================================= */
   function getActiveCheckoutItems() {
     return state.checkout.directItem ? [state.checkout.directItem] : state.cart;
@@ -2261,19 +2252,6 @@
 
   function buildCheckoutPaymentSectionHtml(summary) {
     const err = state.checkout.errors || {};
-    if (!liveStoreSettings.depositEnabled) {
-      return `
-        <div class="form-field" id="checkout-payment-section">
-          <span class="form-label">طريقة الدفع</span>
-          <div class="payment-cod-box">
-            <span>الدفع عند الاستلام - كاش</span>
-            <span style="font-size:0.74rem;color:#15803d;">معاينة قبل الدفع</span>
-          </div>
-        </div>
-      `;
-    }
-
-    const isDeposit = state.checkout.paymentMethod === 'deposit_50';
     const channels = ensureValidDepositChannel();
     const activeChannel =
       channels.find((c) => c.key === state.checkout.depositMethod) || channels[0];
@@ -2295,22 +2273,28 @@
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" x2="12" y1="3" y2="15" />
           </svg>
-          <span style="font-size:0.84rem;font-weight:700;">ارفع إسكرين شوت التحويل هنا (مطلوب)</span>
+          <span style="font-size:0.84rem;font-weight:700;">ارفع إسكرين شوت التحويل هنا (إلزامي لتأكيد الطلب)</span>
           <span style="font-size:0.73rem;color:rgba(15,30,54,0.62);">سيصل الإسكرين شوت فوراً مع أوردرك لمراجعته وتأكيد التنفيذ</span>
         </label>
         <input id="checkout-deposit-proof" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
       `;
 
-    const depositPanelHtml = isDeposit
-      ? `
+    return `
+      <div class="form-field" id="checkout-payment-section">
+        <span class="form-label">طريقة الدفع</span>
+        <div class="payment-cod-box">
+          <span>تأكيد الطلب بتحويل ديبوزت ${summary.depositPercent}%</span>
+          <span style="font-size:0.74rem;color:#15803d;">والباقي عند الاستلام</span>
+        </div>
+
         <div class="deposit-panel">
           <div class="deposit-summary-grid">
             <div class="deposit-stat-box deposit-stat-box--highlight">
-              <span class="deposit-stat-label">قيمة الديبوزت (${summary.depositPercent}%)</span>
+              <span class="deposit-stat-label">قيمة الديبوزت المطلوب تحويله (${summary.depositPercent}%)</span>
               <span class="deposit-stat-value tabular-nums" data-checkout-deposit-amount>${escapeHtml(formatEgp(summary.depositAmount))}</span>
             </div>
             <div class="deposit-stat-box">
-              <span class="deposit-stat-label">المتبقي عند الاستلام (كاش)</span>
+              <span class="deposit-stat-label">المتبقي عند الاستلام (بعد المعاينة)</span>
               <span class="deposit-stat-value tabular-nums" data-checkout-remaining-amount>${escapeHtml(formatEgp(summary.remainingAmount))}</span>
             </div>
           </div>
@@ -2357,48 +2341,11 @@
             ${err.depositProof ? `<p class="form-error form-error--light">${escapeHtml(err.depositProof)}</p>` : ''}
           </div>
         </div>
-      `
-      : '';
-
-    return `
-      <div class="form-field" id="checkout-payment-section">
-        <span class="form-label">اختر طريقة الدفع</span>
-        <div class="payment-methods-grid">
-          <button
-            type="button"
-            class="payment-option-card ${!isDeposit ? 'is-selected' : ''}"
-            data-payment-method="cod"
-            aria-pressed="${!isDeposit}"
-          >
-            <span class="payment-option-head">
-              <span class="payment-option-title">الدفع عند الاستلام (كاش)</span>
-              <span class="payment-option-badge">معاينة أولاً</span>
-            </span>
-            <span class="payment-option-desc">ادفع المبلغ بالكامل كاش للمندوب بعد معاينة اللوحة</span>
-          </button>
-
-          <button
-            type="button"
-            class="payment-option-card ${isDeposit ? 'is-selected' : ''}"
-            data-payment-method="deposit_50"
-            aria-pressed="${isDeposit}"
-          >
-            <span class="payment-option-head">
-              <span class="payment-option-title">تحويل ديبوزت ${summary.depositPercent}%</span>
-              <span class="payment-option-badge payment-option-badge--accent">أولوية تجهيز</span>
-            </span>
-            <span class="payment-option-desc">حوّل ${summary.depositPercent}% الآن وارفع إسكرين شوت، والباقي عند الاستلام</span>
-          </button>
-        </div>
-
-        ${depositPanelHtml}
       </div>
     `;
   }
 
   function buildCheckoutSummaryBreakdownHtml(summary) {
-    const isDeposit =
-      liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50';
     return `
       <div id="checkout-summary-breakdown" style="border-radius:1rem;background:rgba(243,229,171,0.45);border:1px solid rgba(15,30,54,0.08);padding:0.95rem;font-size:0.825rem;display:flex;flex-direction:column;gap:0.5rem;">
         <div style="display:flex;justify-content:space-between;color:rgba(15,30,54,0.78);">
@@ -2417,22 +2364,16 @@
           <strong>الإجمالي النهائي</strong>
           <strong data-testid="checkout-total" class="tabular-nums" style="font-size:1.25rem;color:#FF6B2C;">${escapeHtml(formatEgp(summary.total))}</strong>
         </div>
-        ${
-          isDeposit
-            ? `
-          <div style="border-top:1px dashed rgba(15,30,54,0.16);padding-top:0.55rem;display:flex;flex-direction:column;gap:0.35rem;">
-            <div style="display:flex;justify-content:space-between;color:var(--terracotta);font-weight:700;">
-              <span>ديبوزت مطلوب تحويله الآن (${summary.depositPercent}%)</span>
-              <strong class="tabular-nums">${escapeHtml(formatEgp(summary.depositAmount))}</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;color:#15803d;font-weight:700;">
-              <span>المتبقي عند الاستلام (كاش)</span>
-              <strong class="tabular-nums">${escapeHtml(formatEgp(summary.remainingAmount))}</strong>
-            </div>
+        <div style="border-top:1px dashed rgba(15,30,54,0.16);padding-top:0.55rem;display:flex;flex-direction:column;gap:0.35rem;">
+          <div style="display:flex;justify-content:space-between;color:var(--terracotta);font-weight:700;">
+            <span>ديبوزت مطلوب تحويله الآن (${summary.depositPercent}%)</span>
+            <strong class="tabular-nums">${escapeHtml(formatEgp(summary.depositAmount))}</strong>
           </div>
-        `
-            : ''
-        }
+          <div style="display:flex;justify-content:space-between;color:#15803d;font-weight:700;">
+            <span>المتبقي عند الاستلام (كاش)</span>
+            <strong class="tabular-nums">${escapeHtml(formatEgp(summary.remainingAmount))}</strong>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -2468,8 +2409,6 @@
   function updateCheckoutDynamicTotals() {
     const activeItems = getActiveCheckoutItems();
     const summary = calculateCartSummary(activeItems, state.checkout.governorateId);
-    const isDeposit =
-      liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50';
 
     const depEl = document.querySelector('[data-checkout-deposit-amount]');
     if (depEl) depEl.textContent = formatEgp(summary.depositAmount);
@@ -2487,9 +2426,7 @@
 
     const submitBtn = document.getElementById('checkout-submit-btn');
     if (submitBtn && !state.checkout.isSubmitting) {
-      submitBtn.textContent = isDeposit
-        ? `تأكيد الطلب بديبوزت (${formatEgp(summary.depositAmount)})`
-        : `تأكيد الطلب (${formatEgp(summary.total)})`;
+      submitBtn.textContent = `تأكيد الطلب بديبوزت (${formatEgp(summary.depositAmount)})`;
     }
   }
 
@@ -2499,13 +2436,10 @@
 
     if (state.checkout.receipt) {
       const r = state.checkout.receipt;
-      const isDepositReceipt = r.paymentMethod === 'deposit_50';
       const itemsSummaryText = (r.items || [])
         .map((it) => `• ${it.title} (${it.sizeLabel}) × ${it.quantity}`)
         .join('\n');
-      const paymentWaText = isDepositReceipt
-        ? `طريقة الدفع: تحويل ديبوزت (${formatEgp(r.depositAmount)}) عبر ${DEPOSIT_CHANNEL_LABELS[r.depositMethod] || 'تحويل إلكتروني'} (تم إرفاق الإسكرين شوت في الموقع)\nالمتبقي عند الاستلام كاش: ${formatEgp(r.remainingAmount)}\nالإجمالي: ${formatEgp(r.total)}`
-        : `الإجمالي (الدفع عند الاستلام كاش): ${formatEgp(r.total)}`;
+      const paymentWaText = `طريقة الدفع: تحويل ديبوزت (${formatEgp(r.depositAmount)}) عبر ${DEPOSIT_CHANNEL_LABELS[r.depositMethod] || 'تحويل إلكتروني'} (تم إرفاق الإسكرين شوت في الموقع)\nالمتبقي عند الاستلام كاش: ${formatEgp(r.remainingAmount)}\nالإجمالي: ${formatEgp(r.total)}`;
 
       const waConfirmMsg = `أهلاً متجر أفـــانـيـن، حابب أأكد طلبي رقم ${r.orderCode}\nالاسم: ${r.customerName}\nالموبايل: ${r.phone}\nالعنوان: ${r.governorateName} - ${r.address}\nاللوحات:\n${itemsSummaryText}\n${paymentWaText}`;
       const waConfirmUrl = buildStoreWhatsAppUrl(waConfirmMsg);
@@ -2516,25 +2450,15 @@
             <span style="display:inline-block;padding:0.3rem 0.9rem;border-radius:9999px;background:rgba(243,229,171,0.65);color:var(--navy-royal);font-size:0.78rem;font-weight:700;margin-bottom:0.75rem;">تم تأكيد طلبك وحفظه بنجاح</span>
             <h1 style="margin:0;font-size:1.5rem;font-weight:700;">شكراً يا ${escapeHtml(r.customerName)}!</h1>
             <p style="margin:0.5rem 0 1.5rem;font-size:0.9rem;color:rgba(15,30,54,0.75);line-height:1.7;">
-              ${
-                isDepositReceipt
-                  ? `استلمنا طلبك وإسكرين شوت تحويل الديبوزت، وفريقنا هيراجع التحويل ويتواصل معاك على <strong class="tabular-nums" dir="ltr" style="color:var(--terracotta);">${escapeHtml(r.phone)}</strong>.`
-                  : `فريقنا هيراجع طلبك ويتواصل معاك على <strong class="tabular-nums" dir="ltr" style="color:var(--terracotta);">${escapeHtml(r.phone)}</strong> لتأكيد ميعاد الشحن.`
-              }
+              استلمنا طلبك وإسكرين شوت تحويل الديبوزت، وفريقنا هيراجع التحويل ويتواصل معاك على <strong class="tabular-nums" dir="ltr" style="color:var(--terracotta);">${escapeHtml(r.phone)}</strong> لتأكيد ميعاد الشحن.
             </p>
             <div style="border-radius:1rem;background:#FAF6EE;border:1px solid rgba(15,30,54,0.1);padding:1.1rem;text-align:right;font-size:0.85rem;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.25rem;">
               <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">كود الطلب:</span><strong class="tabular-nums" style="color:var(--terracotta);">${escapeHtml(r.orderCode)}</strong></div>
               <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">المحافظة:</span><strong>${escapeHtml(r.governorateName)}</strong></div>
               <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">مدة التوصيل المتوقعة:</span><strong>${escapeHtml(r.deliveryDays)}</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">طريقة الدفع:</span><strong>${isDepositReceipt ? 'تحويل ديبوزت + الباقي عند الاستلام' : 'الدفع عند الاستلام (كاش)'}</strong></div>
-              ${
-                isDepositReceipt
-                  ? `
-                <div style="display:flex;justify-content:space-between;color:var(--terracotta);"><span>الديبوزت المحوّل (قيد المراجعة):</span><strong class="tabular-nums">${escapeHtml(formatEgp(r.depositAmount))}</strong></div>
-                <div style="display:flex;justify-content:space-between;color:#15803d;"><span>المتبقي عند الاستلام (كاش):</span><strong class="tabular-nums">${escapeHtml(formatEgp(r.remainingAmount))}</strong></div>
-              `
-                  : ''
-              }
+              <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">طريقة الدفع:</span><strong>تحويل ديبوزت + الباقي عند الاستلام</strong></div>
+              <div style="display:flex;justify-content:space-between;color:var(--terracotta);"><span>الديبوزت المحوّل (قيد المراجعة):</span><strong class="tabular-nums">${escapeHtml(formatEgp(r.depositAmount))}</strong></div>
+              <div style="display:flex;justify-content:space-between;color:#15803d;"><span>المتبقي عند الاستلام (كاش):</span><strong class="tabular-nums">${escapeHtml(formatEgp(r.remainingAmount))}</strong></div>
               <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(15,30,54,0.12);padding-top:0.6rem;font-size:1.05rem;"><strong>الإجمالي الكلي:</strong><strong class="tabular-nums" style="color:var(--terracotta);">${escapeHtml(formatEgp(r.total))}</strong></div>
             </div>
 
@@ -2576,8 +2500,6 @@
 
     const summary = calculateCartSummary(activeItems, state.checkout.governorateId);
     const err = state.checkout.errors;
-    const isDeposit =
-      liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50';
 
     containerEl.innerHTML = `
       <div class="container">
@@ -2595,7 +2517,7 @@
 
         <div class="checkout-page-layout">
           <form id="checkout-form" class="surface-card-light" style="padding:1.5rem;" novalidate>
-            <h2 style="margin:0 0 1rem;font-size:1.1rem;font-weight:700;">بيانات التوصيل والدفع</h2>
+            <h2 style="margin:0 0 1rem;font-size:1.1rem;font-weight:700;">بيانات التوصيل وتأكيد الديبوزت</h2>
 
             <div class="form-field">
               <label for="checkout-name" class="form-label">الاسم بالكامل</label>
@@ -2636,9 +2558,7 @@
               ${
                 state.checkout.isSubmitting
                   ? 'جاري تسجيل طلبك...'
-                  : isDeposit
-                    ? `تأكيد الطلب بديبوزت (${escapeHtml(formatEgp(summary.depositAmount))})`
-                    : `تأكيد الطلب (${escapeHtml(formatEgp(summary.total))})`
+                  : `تأكيد الطلب بديبوزت (${escapeHtml(formatEgp(summary.depositAmount))})`
               }
             </button>
           </form>
@@ -2885,7 +2805,7 @@
               <div class="tabular-nums" style="font-size:1.15rem;font-weight:700;color:var(--terracotta);">${escapeHtml(found.order_code)}</div>
             </div>
             <div style="text-align:left;">
-              <span style="font-size:0.74rem;font-weight:700;color:rgba(15,30,54,0.6);">${isDepositOrder ? 'المتبقي عند الاستلام' : 'الإجمالي (كاش)'}</span>
+              <span style="font-size:0.74rem;font-weight:700;color:rgba(15,30,54,0.6);">${isDepositOrder ? 'المتبقي عند الاستلام' : 'الإجمالي'}</span>
               <div class="tabular-nums" style="font-size:1.05rem;font-weight:700;color:var(--navy-royal);">${escapeHtml(formatEgp(isDepositOrder ? found.remaining_amount : found.total_amount))}</div>
             </div>
           </div>
@@ -3166,19 +3086,6 @@
         return;
       }
 
-      const payMethodBtn = target.closest('[data-payment-method]');
-      if (payMethodBtn) {
-        const nextMethod = payMethodBtn.getAttribute('data-payment-method');
-        if (nextMethod === 'cod' || nextMethod === 'deposit_50') {
-          state.checkout.paymentMethod = nextMethod;
-          if (state.checkout.errors.depositProof) {
-            delete state.checkout.errors.depositProof;
-          }
-          updateCheckoutPaymentSectionOnly();
-        }
-        return;
-      }
-
       const depositChannelBtn = target.closest('[data-deposit-channel]');
       if (depositChannelBtn) {
         const ch = depositChannelBtn.getAttribute('data-deposit-channel');
@@ -3252,6 +3159,7 @@
 
       if (target.closest('#proceed-checkout-btn')) {
         state.checkout.directItem = null;
+        state.checkout.paymentMethod = 'deposit_50';
         state.checkout.galleryIndex = 0;
         state.checkout.galleryItemIndex = 0;
         state.checkout.receipt = null;
@@ -3631,17 +3539,11 @@
         e.preventDefault();
         if (state.checkout.isSubmitting) return;
 
-        const effectivePaymentMethod =
-          liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50'
-            ? 'deposit_50'
-            : 'cod';
-
         const validation = validateCheckoutForm({
           name: state.checkout.name,
           phone: state.checkout.phone,
           governorateId: state.checkout.governorateId,
           address: state.checkout.address,
-          paymentMethod: effectivePaymentMethod,
           hasDepositProof: Boolean(
             state.checkout.depositProofBlob || state.checkout.uploadedProofPath
           ),
@@ -3673,11 +3575,7 @@
 
         try {
           let uploadedProofPath = state.checkout.uploadedProofPath || '';
-          if (
-            effectivePaymentMethod === 'deposit_50' &&
-            !uploadedProofPath &&
-            state.checkout.depositProofBlob
-          ) {
+          if (!uploadedProofPath && state.checkout.depositProofBlob) {
             const proofFileName = `dep_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
             const { error: proofUploadErr } = await supabaseClient.storage
               .from('deposit-proofs')
@@ -3691,7 +3589,6 @@
               );
             }
             uploadedProofPath = proofFileName;
-            // Cache path to prevent orphan duplicate uploads if RPC retries
             state.checkout.uploadedProofPath = proofFileName;
           }
 
@@ -3707,11 +3604,9 @@
             p_governorate_id: gov.id,
             p_address: state.checkout.address.trim(),
             p_items: rpcItems,
-            p_payment_method: effectivePaymentMethod,
-            p_deposit_method:
-              effectivePaymentMethod === 'deposit_50' ? state.checkout.depositMethod : '',
-            p_deposit_proof_path:
-              effectivePaymentMethod === 'deposit_50' ? uploadedProofPath : '',
+            p_payment_method: 'deposit_50',
+            p_deposit_method: state.checkout.depositMethod,
+            p_deposit_proof_path: uploadedProofPath,
           });
 
           state.checkout.isSubmitting = false;
@@ -3727,9 +3622,7 @@
           const officialTotal = Number(data.total_amount ?? summary.total);
           const officialGovName = data.governorate_name || gov.name;
           const officialDeliveryDays = data.delivery_days || summary.deliveryDays;
-          const officialDeposit = Number(
-            data.deposit_amount ?? (effectivePaymentMethod === 'deposit_50' ? summary.depositAmount : 0)
-          );
+          const officialDeposit = Number(data.deposit_amount ?? summary.depositAmount);
           const officialRemaining = Number(
             data.remaining_amount ?? Math.max(0, officialTotal - officialDeposit)
           );
@@ -3749,7 +3642,7 @@
             governorateName: officialGovName,
             address: state.checkout.address.trim(),
             items: activeItems.map((it) => ({ ...it })),
-            paymentMethod: data.payment_method || effectivePaymentMethod,
+            paymentMethod: 'deposit_50',
             depositMethod: data.deposit_method || state.checkout.depositMethod,
             depositAmount: officialDeposit,
             remainingAmount: officialRemaining,
@@ -3758,7 +3651,7 @@
           };
 
           resetDepositUploadState();
-          state.checkout.paymentMethod = 'cod';
+          state.checkout.paymentMethod = 'deposit_50';
 
           if (state.checkout.directItem) {
             state.checkout.directItem = null;
@@ -3825,7 +3718,6 @@
               .from('wall-uploads')
               .getPublicUrl(fileName);
             uploadedWallUrl = pubData ? pubData.publicUrl : '';
-            // Cache URL to avoid duplicate uploads on retry
             state.customOrder.uploadedWallPhotoUrl = uploadedWallUrl;
           }
 
