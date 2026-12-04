@@ -1,4 +1,6 @@
 (function () {
+  'use strict';
+
   /* =========================================================
      0. SUPABASE CLIENT CONFIGURATION
      ========================================================= */
@@ -68,7 +70,6 @@
     `),
   };
 
-  // Read default product image URLs from shared supabase-config.js (single source of truth)
   const CONFIG_DEFAULT_IMAGES =
     (window.AFANEEN_CONFIG && window.AFANEEN_CONFIG.DEFAULT_PRODUCT_IMAGES) || {};
   const DEFAULT_PRODUCT_IMAGES =
@@ -83,6 +84,10 @@
           prod_alhamdulillah: ARTWORKS_URI.alhamdulillahArt,
         };
 
+  const DEFAULT_OG_IMAGE =
+    (window.AFANEEN_CONFIG && window.AFANEEN_CONFIG.DEFAULT_OG_IMAGE) ||
+    'https://res.cloudinary.com/dyhlzplzb/image/upload/v1796396983/IMG-20261130-WA0006_uoh2o3.jpg';
+
   const REEL_PALETTES = [
     { wallColor: '#FAF6EE', sofaColor: '#2B3B54' },
     { wallColor: '#E5DFD5', sofaColor: '#1E2838' },
@@ -96,7 +101,7 @@
     return DEFAULT_PRODUCT_IMAGES[productId] || ARTWORKS_URI.camelCaravanTriptych;
   }
 
-  // Mutable live data arrays (seeded with DB-matching defaults, then hydrated from Supabase)
+  // Mutable live data arrays (aligned with DB defaults, hydrated live from Supabase)
   let GOVERNORATES = [
     { id: 'gov_cairo', name: 'القاهرة', shippingFee: 65, deliveryDays: '2–3 أيام عمل' },
     { id: 'gov_giza', name: 'الجيزة والشيخ زايد', shippingFee: 65, deliveryDays: '2–3 أيام عمل' },
@@ -136,10 +141,7 @@
     image: ARTWORKS_URI.camelCaravanTriptych,
     fixedPrice: 3999,
     defaultSizeId: '150×60 سم',
-    customSizes: [
-      { id: '150×60 سم', label: '150×60 سم', price: 3999 },
-      { id: '180×75 سم', label: '180×75 سم', price: 4850 },
-    ],
+    customSizes: [{ id: '150×60 سم', label: '150×60 سم', price: 3999 }],
     isStandaloneTriptych: true,
   };
 
@@ -152,10 +154,7 @@
       subtitle: 'عمل فني أصيل يجسد الشجاعة والتراث العربي العريق',
       image: ARTWORKS_URI.alMujahideen,
       defaultSizeId: '100×60 سم',
-      customSizes: [
-        { id: '100×60 سم', label: '100×60 سم', price: 1000 },
-        { id: '120×80 سم', label: '120×80 سم', price: 1450 },
-      ],
+      customSizes: [{ id: '100×60 سم', label: '100×60 سم', price: 1000 }],
     },
     {
       id: 'prod_gazelle',
@@ -165,10 +164,7 @@
       subtitle: 'تجسيد فني رشيق لجمال الغزال في قلب الصحراء العربية',
       image: ARTWORKS_URI.alGhazal,
       defaultSizeId: '60×40 سم',
-      customSizes: [
-        { id: '60×40 سم', label: '60×40 سم', price: 500 },
-        { id: '90×60 سم', label: '90×60 سم', price: 950 },
-      ],
+      customSizes: [{ id: '60×40 سم', label: '60×40 سم', price: 500 }],
     },
     {
       id: 'prod_horse',
@@ -178,10 +174,7 @@
       subtitle: 'لوحة فنية تجسد عزة وأصالة الخيل العربي في قلب الصحراء',
       image: ARTWORKS_URI.alKhayl,
       defaultSizeId: '60×40 سم',
-      customSizes: [
-        { id: '60×40 سم', label: '60×40 سم', price: 500 },
-        { id: '100×70 سم', label: '100×70 سم', price: 1150 },
-      ],
+      customSizes: [{ id: '60×40 سم', label: '60×40 سم', price: 500 }],
     },
     {
       id: 'prod_nafahat',
@@ -191,10 +184,7 @@
       subtitle: 'تشكيل خطي عربي يحمل معاني الحكمة والسكينة الروحانية',
       image: ARTWORKS_URI.nafahatAlDhikr,
       defaultSizeId: '120×100 سم',
-      customSizes: [
-        { id: '120×100 سم', label: '120×100 سم', price: 3700 },
-        { id: '140×110 سم', label: '140×110 سم', price: 4300 },
-      ],
+      customSizes: [{ id: '120×100 سم', label: '120×100 سم', price: 3700 }],
     },
     {
       id: 'prod_alhamdulillah',
@@ -204,10 +194,7 @@
       subtitle: 'تصميم خطي أنيق يضفي طابعاً من السكينة والأصالة على جدرانك',
       image: ARTWORKS_URI.alhamdulillahArt,
       defaultSizeId: '120×60 سم',
-      customSizes: [
-        { id: '120×60 سم', label: '120×60 سم', price: 2000 },
-        { id: '150×75 سم', label: '150×75 سم', price: 2650 },
-      ],
+      customSizes: [{ id: '120×60 سم', label: '120×60 سم', price: 2000 }],
     },
   ];
 
@@ -273,6 +260,18 @@
       'تغليف محمي ضد الكسر',
       'تنفيذ مقاسات خاصة حسب طلبك',
     ],
+    depositEnabled: true,
+    depositPercent: 50,
+    depositWalletNumber: '01142463513',
+    depositInstapayHandle: '',
+    depositInstructions:
+      'حوّل 50% عربون لتأكيد الطلب عبر فودافون كاش أو إنستاباي وارفع إسكرين شوت التحويل، والباقي يُدفع عند الاستلام بعد المعاينة.',
+    seoTitle: 'أفانين – لوحات بدوية مودرن على كانفاس أصلي',
+    seoDescription:
+      'من روح الصحراء إلى جدرانك. لوحات كانفاس أصلية مستوحاة من تراث مطروح ونقوش السدو، معاينة قبل الاستلام وتوصيل لكل محافظات مصر.',
+    seoKeywords:
+      'أفانين, لوحات كانفاس, لوحات بدوية, نقوش السدو, تابلوهات مودرن, ديكور مصري, مطروح',
+    ogImageUrl: DEFAULT_OG_IMAGE,
   };
 
   const ORDER_TRACK_STEPS = [
@@ -283,11 +282,15 @@
     { key: 'delivered', title: 'تم التسليم بنجاح', desc: 'نتمنى أن تضيف اللوحة لمسة دافئة لمنزلك!' },
   ];
 
+  const DEPOSIT_CHANNEL_LABELS = {
+    vodafone_cash: 'فودافون كاش / محفظة إلكترونية',
+    instapay: 'إنستاباي (InstaPay)',
+  };
+
   /* =========================================================
      2. AD PIXELS (META & TIKTOK) & CART PERSISTENCE
      ========================================================= */
   const CART_STORAGE_KEY = 'afaneen_cart_v2';
-  const BASE_DOC_TITLE = 'أفانين | لوحات بدوية مودرن على كانفاس أصلي';
 
   const PixelTracker = {
     metaInitialized: false,
@@ -327,7 +330,21 @@
           !(function (w, d, t) {
             w.TiktokAnalyticsObject = t;
             var ttq = (w[t] = w[t] || []);
-            ttq.methods = ['page', 'track', 'identify', 'instances', 'debug', 'on', 'off', 'once', 'ready', 'alias', 'group', 'enableCookie', 'disableCookie'];
+            ttq.methods = [
+              'page',
+              'track',
+              'identify',
+              'instances',
+              'debug',
+              'on',
+              'off',
+              'once',
+              'ready',
+              'alias',
+              'group',
+              'enableCookie',
+              'disableCookie',
+            ];
             ttq.setAndDefer = function (target, method) {
               target[method] = function () {
                 target.push([method].concat(Array.prototype.slice.call(arguments, 0)));
@@ -366,7 +383,24 @@
             Purchase: 'CompletePayment',
             Lead: 'SubmitForm',
           };
-          window.ttq.track(ttMap[eventName] || eventName, payload);
+          const ids = Array.isArray(payload.content_ids) ? payload.content_ids : [];
+          const ttPayload = {
+            content_type: payload.content_type || 'product',
+            currency: payload.currency || 'EGP',
+          };
+          if (payload.value !== undefined) ttPayload.value = Number(payload.value) || 0;
+          if (payload.num_items !== undefined) ttPayload.quantity = Number(payload.num_items) || 1;
+          if (payload.content_name) ttPayload.content_name = payload.content_name;
+          if (payload.order_id) ttPayload.order_id = payload.order_id;
+          if (ids.length > 0) {
+            ttPayload.content_id = ids[0];
+            ttPayload.contents = ids.map((cid) => ({
+              content_id: cid,
+              content_type: 'product',
+              content_name: payload.content_name || '',
+            }));
+          }
+          window.ttq.track(ttMap[eventName] || eventName, ttPayload);
         }
       } catch (err) {
         // Never interrupt customer flow
@@ -383,7 +417,13 @@
       return product.customSizes;
     }
     if (product && product.fixedSizeLabel) {
-      return [{ id: product.fixedSizeId || product.fixedSizeLabel, label: product.fixedSizeLabel, price: product.fixedPrice || 0 }];
+      return [
+        {
+          id: product.fixedSizeId || product.fixedSizeLabel,
+          label: product.fixedSizeLabel,
+          price: product.fixedPrice || 0,
+        },
+      ];
     }
     return [];
   }
@@ -423,22 +463,42 @@
 
   function calculateCartSummary(items, governorateId) {
     const subtotal = items.reduce(
-      (sum, item) => sum + item.unitPrice * item.quantity,
+      (sum, item) => sum + Number(item.unitPrice || 0) * Number(item.quantity || 1),
       0
     );
-    const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-    const gov = GOVERNORATES.find((g) => g.id === governorateId) ?? GOVERNORATES[0] ?? { shippingFee: 65, deliveryDays: '2–4 أيام عمل' };
+    const itemCount = items.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+    const gov =
+      GOVERNORATES.find((g) => g.id === governorateId) ??
+      GOVERNORATES[0] ?? {
+        name: 'القاهرة',
+        shippingFee: 65,
+        deliveryDays: '2–4 أيام عمل',
+      };
     const shippingFee = items.length === 0 ? 0 : Number(gov.shippingFee || 0);
+    const total = subtotal + shippingFee;
+    const depositPercent = Math.max(
+      1,
+      Math.min(100, Number(liveStoreSettings.depositPercent) || 50)
+    );
+    const depositAmount =
+      items.length === 0 ? 0 : Math.round((total * depositPercent) / 100);
+    const remainingAmount = Math.max(0, total - depositAmount);
+
     return {
       subtotal,
       itemCount,
       shippingFee,
-      total: subtotal + shippingFee,
+      total,
+      depositPercent,
+      depositAmount,
+      remainingAmount,
+      governorateName: gov.name || '',
       deliveryDays: gov.deliveryDays || '2–4 أيام عمل',
     };
   }
 
-  function loadCartFromStorage() {
+  // Non-destructive initial cart load (preserves newly added DB products until hydration finishes)
+  function loadCartFromStorage(strictCatalog = false) {
     try {
       const raw = window.localStorage.getItem(CART_STORAGE_KEY);
       if (!raw) return [];
@@ -448,16 +508,35 @@
 
       return parsed.reduce((acc, item) => {
         if (
-          item &&
-          typeof item.productId === 'string' &&
-          catalogMap.has(item.productId) &&
-          typeof item.quantity === 'number' &&
-          Number.isFinite(item.quantity) &&
-          item.quantity > 0
+          !item ||
+          typeof item.productId !== 'string' ||
+          typeof item.quantity !== 'number' ||
+          !Number.isFinite(item.quantity) ||
+          item.quantity <= 0
         ) {
+          return acc;
+        }
+        const safeQty = Math.max(1, Math.min(20, Math.floor(item.quantity)));
+        if (catalogMap.has(item.productId)) {
           const liveProduct = catalogMap.get(item.productId);
-          const freshPayload = buildCartPayload(liveProduct, item.sizeId || item.sizeLabelRaw);
-          return upsertCartItem(acc, freshPayload, Math.max(1, Math.floor(item.quantity)));
+          const freshPayload = buildCartPayload(
+            liveProduct,
+            item.sizeId || item.sizeLabelRaw
+          );
+          return upsertCartItem(acc, freshPayload, safeQty);
+        }
+        if (!strictCatalog && item.title && Number(item.unitPrice) > 0) {
+          const preservedPayload = {
+            productId: item.productId,
+            title: String(item.title),
+            image: String(item.image || ARTWORKS_URI.fallbackCanvas),
+            sizeId: String(item.sizeId || item.sizeLabelRaw || 'standard'),
+            sizeLabelRaw: String(item.sizeLabelRaw || item.sizeId || ''),
+            sizeLabel: String(item.sizeLabel || item.sizeLabelRaw || ''),
+            unitPrice: Number(item.unitPrice),
+            isStandaloneTriptych: Boolean(item.isStandaloneTriptych),
+          };
+          return upsertCartItem(acc, preservedPayload, safeQty);
         }
         return acc;
       }, []);
@@ -514,6 +593,14 @@
     if (trimmedAddress.length < 8) {
       errors.address = 'اكتب العنوان بالتفصيل (المنطقة، الشارع، رقم العمارة)';
     }
+    if (
+      form.paymentMethod === 'deposit_50' &&
+      liveStoreSettings.depositEnabled &&
+      !form.hasDepositProof
+    ) {
+      errors.depositProof =
+        'ارفع صورة إسكرين شوت تحويل العربون لتأكيد الطلب، أو اختار الدفع عند الاستلام (كاش)';
+    }
 
     return {
       valid: Object.keys(errors).length === 0,
@@ -528,7 +615,11 @@
 
   function buildStoreWhatsAppUrl(message) {
     const phone = String(liveStoreSettings.whatsappNumber || '201142463513').replace(/\D/g, '');
-    const normalized = phone.startsWith('20') ? phone : (phone.startsWith('0') ? `2${phone}` : `20${phone}`);
+    const normalized = phone.startsWith('20')
+      ? phone
+      : phone.startsWith('0')
+        ? `2${phone}`
+        : `20${phone}`;
     return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
   }
 
@@ -557,7 +648,9 @@
       case 'custom':
         return '#custom';
       case 'track': {
-        const code = String(options.orderCode || '').trim().toUpperCase();
+        const code = normalizeArabicDigits(String(options.orderCode || ''))
+          .trim()
+          .toUpperCase();
         return code ? `#track/${encodeURIComponent(code)}` : '#track';
       }
       case 'home':
@@ -607,9 +700,11 @@
   }
 
   function updateDocumentTitle(viewName) {
+    const baseTitle =
+      liveStoreSettings.seoTitle || 'أفانين – لوحات بدوية مودرن على كانفاس أصلي';
     if (viewName === 'product') {
-      const prod = findProduct(state.selectedProductId);
-      document.title = prod ? `${prod.title} | أفانين` : BASE_DOC_TITLE;
+      const prod = findProduct(state.selectedProductId, true);
+      document.title = prod ? `${prod.title} | أفانين` : baseTitle;
     } else if (viewName === 'cart') {
       document.title = 'سلة المشتريات | أفانين';
     } else if (viewName === 'checkout') {
@@ -619,15 +714,58 @@
     } else if (viewName === 'track') {
       document.title = 'تتبع حالة طلبك | أفانين';
     } else {
-      document.title = BASE_DOC_TITLE;
+      document.title = baseTitle;
     }
   }
 
+  function applySeoMetadataToDom() {
+    const setMeta = (selector, attrName, attrVal, content) => {
+      if (!content) return;
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attrName, attrVal);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    const title =
+      liveStoreSettings.seoTitle || 'أفانين – لوحات بدوية مودرن على كانفاس أصلي';
+    const desc = liveStoreSettings.seoDescription || '';
+    const keywords = liveStoreSettings.seoKeywords || '';
+    const ogImg = liveStoreSettings.ogImageUrl || DEFAULT_OG_IMAGE;
+
+    setMeta('meta[name="description"]', 'name', 'description', desc);
+    setMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', desc);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImg);
+    setMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', ogImg);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', desc);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImg);
+
+    const ldEl = document.getElementById('afaneen-seo-jsonld');
+    if (ldEl) {
+      try {
+        const ldObj = JSON.parse(ldEl.textContent || '{}');
+        ldObj.description = desc || ldObj.description;
+        ldObj.image = ogImg || ldObj.image;
+        ldEl.textContent = JSON.stringify(ldObj);
+      } catch (err) {
+        // Keep existing JSON-LD
+      }
+    }
+
+    updateDocumentTitle(state.activeView);
+  }
+
   /* =========================================================
-     FIX #9: WALL PHOTO COMPRESSION STRICTLY <= 5MB FOR SUPABASE STORAGE
+     IMAGE COMPRESSION (<= 5MB FOR WALL UPLOADS & DEPOSIT PROOFS)
      ========================================================= */
-  const MAX_WALL_INPUT_BYTES = 12 * 1024 * 1024;
-  const MAX_WALL_STORAGE_BYTES = 4.8 * 1024 * 1024; // Supabase wall-uploads bucket limit is 5MB
+  const MAX_IMAGE_INPUT_BYTES = 12 * 1024 * 1024;
+  const MAX_STORAGE_BYTES = 4.8 * 1024 * 1024;
 
   function dataUrlToJpegBlob(dataUrl) {
     try {
@@ -654,13 +792,13 @@
     });
   }
 
-  function compressWallImageFile(file) {
+  function compressImageFile(file, maxSide = 1200) {
     return new Promise((resolve, reject) => {
       if (!file || !file.type.startsWith('image/')) {
         reject(new Error('اختار ملف صورة صحيح (JPG أو PNG أو WebP)'));
         return;
       }
-      if (file.size > MAX_WALL_INPUT_BYTES) {
+      if (file.size > MAX_IMAGE_INPUT_BYTES) {
         reject(new Error('حجم الصورة كبير جداً — اختار صورة أقل من 12 ميجابايت'));
         return;
       }
@@ -671,7 +809,6 @@
         const img = new Image();
         img.onerror = () => reject(new Error('ملف الصورة غير صالح'));
         img.onload = async () => {
-          const maxSide = 1100;
           let w = img.width;
           let h = img.height;
           if (w > maxSide || h > maxSide) {
@@ -688,7 +825,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           if (!ctx) {
-            if (file.size > MAX_WALL_STORAGE_BYTES) {
+            if (file.size > MAX_STORAGE_BYTES) {
               reject(new Error('حجم الصورة يتجاوز الحد الأقصى المسموح به (5 ميجابايت)'));
               return;
             }
@@ -697,7 +834,7 @@
           }
 
           ctx.drawImage(img, 0, 0, w, h);
-          let quality = 0.82;
+          let quality = 0.84;
           let dataUrl = canvas.toDataURL('image/jpeg', quality);
           let blob = await canvasToBlobAsync(canvas, quality);
 
@@ -705,14 +842,13 @@
             blob = dataUrlToJpegBlob(dataUrl);
           }
 
-          // Re-compress at lower quality if still near or above Supabase's 5MB bucket limit
-          if (blob && blob.size > MAX_WALL_STORAGE_BYTES) {
-            quality = 0.6;
+          if (blob && blob.size > MAX_STORAGE_BYTES) {
+            quality = 0.62;
             dataUrl = canvas.toDataURL('image/jpeg', quality);
             blob = (await canvasToBlobAsync(canvas, quality)) || dataUrlToJpegBlob(dataUrl);
           }
 
-          if (!blob || blob.size > MAX_WALL_STORAGE_BYTES) {
+          if (!blob || blob.size > MAX_STORAGE_BYTES) {
             reject(new Error('حجم الصورة بعد الضغط يتجاوز 5 ميجابايت — اختار صورة أصغر'));
             return;
           }
@@ -738,11 +874,13 @@
 
   function buildCartPayload(product, sizeId) {
     const options = getProductSizeOptions(product);
-    const sizeObj = options.find((s) => s.id === sizeId || s.label === sizeId) ?? options[0] ?? {
-      id: product.defaultSizeId || 'standard',
-      label: product.defaultSizeId || '',
-      price: product.fixedPrice || 0,
-    };
+    const sizeObj =
+      options.find((s) => s.id === sizeId || s.label === sizeId) ??
+      options[0] ?? {
+        id: product.defaultSizeId || 'standard',
+        label: product.defaultSizeId || '',
+        price: product.fixedPrice || 0,
+      };
     return {
       productId: product.id,
       title: product.title,
@@ -756,6 +894,7 @@
   }
 
   const state = {
+    isHydrated: false,
     activeView: 'home',
     selectedProductId: STANDALONE_TRIPTYCH.id,
     productDetailQty: 1,
@@ -770,7 +909,12 @@
       phone: '',
       governorateId: GOVERNORATES[0].id,
       address: '',
-      paymentMethod: 'cod',
+      paymentMethod: 'cod', // 'cod' | 'deposit_50'
+      depositMethod: 'vodafone_cash', // 'vodafone_cash' | 'instapay'
+      depositProofDataUrl: '',
+      depositProofBlob: null,
+      depositProofName: '',
+      uploadedProofPath: '',
       errors: {},
       submitError: '',
       isSubmitting: false,
@@ -799,7 +943,7 @@
     },
   };
 
-  state.cart = loadCartFromStorage();
+  state.cart = loadCartFromStorage(false);
 
   function escapeHtml(value) {
     return String(value ?? '')
@@ -809,9 +953,54 @@
       .replace(/"/g, '&quot;');
   }
 
-  function findProduct(id) {
+  function findProduct(id, strict = false) {
     if (STANDALONE_TRIPTYCH && id === STANDALONE_TRIPTYCH.id) return STANDALONE_TRIPTYCH;
-    return PRODUCTS.find((p) => p.id === id) ?? PRODUCTS[0] ?? STANDALONE_TRIPTYCH;
+    const found = PRODUCTS.find((p) => p.id === id);
+    if (found) return found;
+    if (strict) return null;
+    return PRODUCTS[0] ?? STANDALONE_TRIPTYCH ?? null;
+  }
+
+  function getAvailableDepositChannels() {
+    const channels = [];
+    const wallet = String(liveStoreSettings.depositWalletNumber || '').trim();
+    const instapay = String(liveStoreSettings.depositInstapayHandle || '').trim();
+    if (wallet) {
+      channels.push({
+        key: 'vodafone_cash',
+        label: 'فودافون كاش / محفظة',
+        accountLabel: 'رقم المحفظة للتحويل',
+        accountValue: wallet,
+      });
+    }
+    if (instapay) {
+      channels.push({
+        key: 'instapay',
+        label: 'إنستاباي (InstaPay)',
+        accountLabel: 'عنوان إنستاباي للتحويل',
+        accountValue: instapay,
+      });
+    }
+    if (channels.length === 0) {
+      const fallbackPhone = normalizeEgyptianPhone(
+        liveStoreSettings.whatsappNumber || '01142463513'
+      );
+      channels.push({
+        key: 'vodafone_cash',
+        label: 'فودافون كاش / محفظة',
+        accountLabel: 'رقم التحويل',
+        accountValue: fallbackPhone,
+      });
+    }
+    return channels;
+  }
+
+  function ensureValidDepositChannel() {
+    const channels = getAvailableDepositChannels();
+    if (!channels.some((c) => c.key === state.checkout.depositMethod)) {
+      state.checkout.depositMethod = channels[0].key;
+    }
+    return channels;
   }
 
   function applyStoreSettingsToDom() {
@@ -821,17 +1010,26 @@
     }
 
     const marqueeTrack = document.querySelector('#marquee .animate-marquee-rtl');
-    if (marqueeTrack && Array.isArray(liveStoreSettings.marqueePhrases) && liveStoreSettings.marqueePhrases.length > 0) {
+    if (
+      marqueeTrack &&
+      Array.isArray(liveStoreSettings.marqueePhrases) &&
+      liveStoreSettings.marqueePhrases.length > 0
+    ) {
       const sepSvg = `<svg viewBox="0 0 16 16" fill="none" class="sadu-sep" aria-hidden="true"><path d="M8 1L15 8L8 15L1 8L8 1Z" stroke="currentColor" stroke-width="1.5" /><path d="M8 4.5L11.5 8L8 11.5L4.5 8L8 4.5Z" fill="currentColor" /></svg>`;
       const groupInner = liveStoreSettings.marqueePhrases
         .map((phrase) => `<span class="marquee-item">★ ${escapeHtml(phrase)}</span>${sepSvg}`)
         .join('');
       marqueeTrack.innerHTML = `<div class="marquee-group">${groupInner}</div><div class="marquee-group" aria-hidden="true">${groupInner}</div>`;
     }
+
+    applySeoMetadataToDom();
   }
 
   async function hydrateFromSupabase() {
-    if (!supabaseClient) return;
+    if (!supabaseClient) {
+      state.isHydrated = true;
+      return;
+    }
     try {
       const [catRes, prodRes, govRes, reelRes, setRes] = await Promise.all([
         supabaseClient
@@ -841,7 +1039,9 @@
           .order('sort_order', { ascending: true }),
         supabaseClient
           .from('products')
-          .select('id, title, subtitle, category_id, is_exclusive_set, badge_text, image_url, sizes, sort_order, is_available')
+          .select(
+            'id, title, subtitle, category_id, is_exclusive_set, badge_text, image_url, sizes, sort_order, is_available'
+          )
           .eq('is_available', true)
           .order('sort_order', { ascending: true })
           .order('created_at', { ascending: true }),
@@ -852,18 +1052,22 @@
           .order('sort_order', { ascending: true }),
         supabaseClient
           .from('reels')
-          .select('id, customer_name, governorate, neighborhood, quote, product_id, duration, video_url, cover_url, is_visible, created_at')
+          .select(
+            'id, customer_name, governorate, neighborhood, quote, product_id, duration, video_url, cover_url, is_visible, created_at'
+          )
           .eq('is_visible', true)
           .order('created_at', { ascending: false }),
         supabaseClient
           .from('store_settings')
-          .select('whatsapp_number, hero_subtitle, marquee_phrases, meta_pixel_id, tiktok_pixel_id')
+          .select(
+            'whatsapp_number, hero_subtitle, marquee_phrases, meta_pixel_id, tiktok_pixel_id, deposit_enabled, deposit_percent, deposit_wallet_number, deposit_instapay_handle, deposit_instructions, seo_title, seo_description, seo_keywords, og_image_url'
+          )
           .eq('id', 'settings_main')
           .maybeSingle(),
       ]);
 
       const catNameMap = new Map();
-      if (!catRes.error && Array.isArray(catRes.data) && catRes.data.length > 0) {
+      if (!catRes.error && Array.isArray(catRes.data)) {
         FILTER_TABS = [
           { id: 'all', label: 'كل التصميمات' },
           ...catRes.data.map((c) => {
@@ -876,7 +1080,7 @@
         }
       }
 
-      if (!prodRes.error && Array.isArray(prodRes.data) && prodRes.data.length > 0) {
+      if (!prodRes.error && Array.isArray(prodRes.data)) {
         const mapped = prodRes.data.map((p) => {
           const rawSizes = Array.isArray(p.sizes) ? p.sizes : [];
           const cleanSizes = rawSizes
@@ -886,14 +1090,18 @@
               price: Number(s.price) || 0,
             }))
             .filter((s) => s.label && s.price > 0);
-          const firstSize = cleanSizes[0] || { id: 'مقاس قياسي', label: 'مقاس قياسي', price: 0 };
+          const firstSize = cleanSizes[0] || {
+            id: 'مقاس قياسي',
+            label: 'مقاس قياسي',
+            price: 0,
+          };
           return {
             id: p.id,
             title: p.title,
             category: p.category_id || '',
             categoryLabel: p.is_exclusive_set
-              ? (p.badge_text || 'طقم 3 قطع حصري')
-              : (catNameMap.get(p.category_id) || 'لوحات كانفاس'),
+              ? p.badge_text || 'طقم 3 قطع حصري'
+              : catNameMap.get(p.category_id) || 'لوحات كانفاس',
             subtitle: p.subtitle || '',
             image: resolveProductImage(p.id, p.image_url),
             defaultSizeId: firstSize.id,
@@ -903,8 +1111,7 @@
           };
         });
 
-        const exclusive = mapped.find((p) => p.isStandaloneTriptych) || null;
-        STANDALONE_TRIPTYCH = exclusive;
+        STANDALONE_TRIPTYCH = mapped.find((p) => p.isStandaloneTriptych) || null;
         PRODUCTS = mapped.filter((p) => !p.isStandaloneTriptych);
 
         const nextConfigs = {};
@@ -915,18 +1122,22 @@
         });
         state.cardConfigs = nextConfigs;
 
-        state.cart = loadCartFromStorage();
+        // Reconcile stored cart strictly against live DB catalog now that hydration succeeded
+        state.cart = loadCartFromStorage(true);
         saveCartToStorage(state.cart);
       }
 
-      if (!govRes.error && Array.isArray(govRes.data) && govRes.data.length > 0) {
+      if (!govRes.error && Array.isArray(govRes.data)) {
         GOVERNORATES = govRes.data.map((g) => ({
           id: g.id,
           name: g.name,
           shippingFee: Number(g.shipping_fee) || 0,
           deliveryDays: g.delivery_days || '3–5 أيام عمل',
         }));
-        if (!GOVERNORATES.some((g) => g.id === state.checkout.governorateId)) {
+        if (
+          GOVERNORATES.length > 0 &&
+          !GOVERNORATES.some((g) => g.id === state.checkout.governorateId)
+        ) {
           state.checkout.governorateId = GOVERNORATES[0].id;
         }
       }
@@ -946,7 +1157,9 @@
             quote: r.quote || '',
             productId: linked ? linked.id : '',
             sizeId: linked ? linked.defaultSizeId : '',
-            image: String(r.cover_url || '').trim() || (linked ? linked.image : ARTWORKS_URI.alMujahideen),
+            image:
+              String(r.cover_url || '').trim() ||
+              (linked ? linked.image : ARTWORKS_URI.alMujahideen),
             videoUrl: String(r.video_url || '').trim(),
             wallColor: palette.wallColor,
             sofaColor: palette.sofaColor,
@@ -957,23 +1170,58 @@
       if (!setRes.error && setRes.data) {
         const s = setRes.data;
         liveStoreSettings = {
-          whatsappNumber: String(s.whatsapp_number || '201142463513').replace(/\D/g, '') || '201142463513',
+          whatsappNumber:
+            String(s.whatsapp_number || '201142463513').replace(/\D/g, '') || '201142463513',
           metaPixelId: String(s.meta_pixel_id || '').trim(),
           tiktokPixelId: String(s.tiktok_pixel_id || '').trim(),
-          heroSubtitle: String(s.hero_subtitle || '').trim() || liveStoreSettings.heroSubtitle,
-          marqueePhrases: Array.isArray(s.marquee_phrases) && s.marquee_phrases.length > 0
-            ? s.marquee_phrases
-            : liveStoreSettings.marqueePhrases,
+          heroSubtitle:
+            String(s.hero_subtitle || '').trim() || liveStoreSettings.heroSubtitle,
+          marqueePhrases:
+            Array.isArray(s.marquee_phrases) && s.marquee_phrases.length > 0
+              ? s.marquee_phrases
+              : liveStoreSettings.marqueePhrases,
+          depositEnabled: s.deposit_enabled !== false,
+          depositPercent: Math.max(1, Math.min(100, Number(s.deposit_percent) || 50)),
+          depositWalletNumber: String(s.deposit_wallet_number || '').trim(),
+          depositInstapayHandle: String(s.deposit_instapay_handle || '').trim(),
+          depositInstructions:
+            String(s.deposit_instructions || '').trim() ||
+            liveStoreSettings.depositInstructions,
+          seoTitle: String(s.seo_title || '').trim() || liveStoreSettings.seoTitle,
+          seoDescription:
+            String(s.seo_description || '').trim() || liveStoreSettings.seoDescription,
+          seoKeywords:
+            String(s.seo_keywords || '').trim() || liveStoreSettings.seoKeywords,
+          ogImageUrl: String(s.og_image_url || '').trim() || DEFAULT_OG_IMAGE,
         };
+        if (!liveStoreSettings.depositEnabled) {
+          state.checkout.paymentMethod = 'cod';
+        }
+        ensureValidDepositChannel();
         applyStoreSettingsToDom();
         PixelTracker.init();
       }
+
+      state.isHydrated = true;
 
       renderStandaloneTriptych();
       renderCatalog();
       renderReels();
       updateCartBadge();
       if (state.activeView === 'product') {
+        const viewedProduct = findProduct(state.selectedProductId, true);
+        if (viewedProduct) {
+          const cfg = state.cardConfigs[viewedProduct.id] ?? {
+            sizeId: viewedProduct.defaultSizeId,
+          };
+          PixelTracker.track('ViewContent', {
+            content_ids: [viewedProduct.id],
+            content_name: viewedProduct.title,
+            content_type: 'product',
+            value: calculateProductPrice(viewedProduct, cfg.sizeId),
+            currency: 'EGP',
+          });
+        }
         renderProductPage();
         updateDocumentTitle('product');
       } else if (state.activeView === 'cart') {
@@ -982,13 +1230,28 @@
         renderCheckoutPage();
       }
     } catch (err) {
+      state.isHydrated = true;
       console.warn('Afaneen Supabase hydration fallback:', err);
+      if (state.activeView === 'product') renderProductPage();
     }
+  }
+
+  function resetDepositUploadState() {
+    state.checkout.depositProofDataUrl = '';
+    state.checkout.depositProofBlob = null;
+    state.checkout.depositProofName = '';
+    state.checkout.uploadedProofPath = '';
   }
 
   function navigateTo(viewName, options = {}) {
     const previousView = state.activeView;
     const previousProductId = state.selectedProductId;
+
+    // Clear previous completed receipt once customer leaves checkout
+    if (previousView === 'checkout' && viewName !== 'checkout') {
+      state.checkout.receipt = null;
+    }
+
     state.activeView = viewName;
 
     const resolvedScrollTo =
@@ -1013,9 +1276,11 @@
       if (options.productId) {
         state.selectedProductId = options.productId;
       }
-      const viewedProduct = findProduct(state.selectedProductId);
+      const viewedProduct = findProduct(state.selectedProductId, true);
       if (viewedProduct) {
-        const cfg = state.cardConfigs[viewedProduct.id] ?? { sizeId: viewedProduct.defaultSizeId };
+        const cfg = state.cardConfigs[viewedProduct.id] ?? {
+          sizeId: viewedProduct.defaultSizeId,
+        };
         PixelTracker.track('ViewContent', {
           content_ids: [viewedProduct.id],
           content_name: viewedProduct.title,
@@ -1132,6 +1397,7 @@
     state.checkout.receipt = null;
     state.checkout.errors = {};
     state.checkout.submitError = '';
+    resetDepositUploadState();
     PixelTracker.track('InitiateCheckout', {
       content_ids: [payload.productId],
       content_name: payload.title,
@@ -1179,7 +1445,8 @@
     const badge = hasExclusive ? String(STANDALONE_TRIPTYCH.categoryLabel || '').trim() : '';
 
     document.querySelectorAll('a[data-nav-home="featured-triptych"]').forEach((link) => {
-      const parentLi = link.parentElement && link.parentElement.tagName === 'LI' ? link.parentElement : null;
+      const parentLi =
+        link.parentElement && link.parentElement.tagName === 'LI' ? link.parentElement : null;
       if (!hasExclusive) {
         if (parentLi) parentLi.hidden = true;
         else link.hidden = true;
@@ -1444,7 +1711,7 @@
   }
 
   function updateSingleProductCard(productId) {
-    const product = findProduct(productId);
+    const product = findProduct(productId, true);
     const cardEl = document.querySelector(`[data-product-card="${productId}"]`);
     if (!cardEl || !product) return;
 
@@ -1559,8 +1826,30 @@
     const containerEl = document.getElementById('view-product');
     if (!containerEl) return;
 
-    const product = findProduct(state.selectedProductId);
-    if (!product) return;
+    const product = findProduct(state.selectedProductId, true);
+    if (!product) {
+      if (!state.isHydrated) {
+        containerEl.innerHTML = `
+          <div class="container">
+            <div class="surface-card-light" style="max-width:30rem;margin:2.5rem auto;padding:2.25rem 1.5rem;text-align:center;">
+              <h2 style="margin:0;font-size:1.15rem;font-weight:700;">جاري تحميل تفاصيل اللوحة...</h2>
+              <p style="margin:0.5rem 0 0;font-size:0.875rem;color:rgba(15,30,54,0.68);">لحظة واحدة ويظهرلك العرض الكامل والمقاسات المتاحة</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+      containerEl.innerHTML = `
+        <div class="container">
+          <div class="surface-card-light" style="max-width:30rem;margin:2.5rem auto;padding:2.5rem 1.5rem;text-align:center;">
+            <h2 style="margin:0;font-size:1.25rem;font-weight:700;">اللوحة غير متوفرة حالياً</h2>
+            <p style="margin:0.5rem 0 1.5rem;font-size:0.9rem;color:rgba(15,30,54,0.68);">يمكنك تصفح باقي اللوحات الجاهزة للتوصيل في المتجر</p>
+            <button type="button" data-nav-home="catalog" class="btn-orange-solid" style="width:100%;">عرض كل اللوحات</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
 
     const isTriptych = Boolean(product.isStandaloneTriptych);
     const sizeOptions = getProductSizeOptions(product);
@@ -1614,7 +1903,9 @@
       `;
 
     const specsOrOptionsHtml = `
-      ${isTriptych ? `
+      ${
+        isTriptych
+          ? `
         <div class="standalone-specs-grid">
           <div class="standalone-spec-box">
             <span class="standalone-spec-label">عدد القطع</span>
@@ -1625,13 +1916,19 @@
             <span class="standalone-spec-value tabular-nums">${escapeHtml(activeSize ? activeSize.label : '150×60 سم')}</span>
           </div>
         </div>
-      ` : ''}
-      ${sizeOptions.length > 0 ? `
+      `
+          : ''
+      }
+      ${
+        sizeOptions.length > 0
+          ? `
         <div class="card-option-group">
           <span class="card-option-label" style="font-size:0.8rem;">المقاس:</span>
           <div class="card-pills-row">${sizePillsHtml}</div>
         </div>
-      ` : ''}
+      `
+          : ''
+      }
     `;
 
     containerEl.innerHTML = `
@@ -1820,7 +2117,7 @@
               <span class="tabular-nums" style="font-size:1.25rem;font-weight:700;color:var(--terracotta);">${escapeHtml(formatEgp(summary.subtotal))}</span>
             </div>
             <p style="margin:0;font-size:0.78rem;color:rgba(15,30,54,0.65);">
-              تُحسب تكلفة الشحن في الخطوة التالية حسب محافظتك، ومعاينة اللوحة بالكامل متاحة عند الاستلام قبل الدفع.
+              تُحسب تكلفة الشحن في الخطوة التالية حسب محافظتك، ومتاح الدفع عند الاستلام أو تحويل عربون ${liveStoreSettings.depositPercent}% لتأكيد أسرع.
             </p>
             <button type="button" id="proceed-checkout-btn" class="btn-orange-solid" style="width:100%;min-height:50px;font-size:0.95rem;">
               إتمام الطلب الآن
@@ -1832,8 +2129,12 @@
   }
 
   /* =========================================================
-     DEDICATED CHECKOUT PAGE (#view-checkout)
+     DEDICATED CHECKOUT PAGE (#view-checkout — COD + 50% DEPOSIT)
      ========================================================= */
+  function getActiveCheckoutItems() {
+    return state.checkout.directItem ? [state.checkout.directItem] : state.cart;
+  }
+
   function getCheckoutSlides(item) {
     if (!item) return [];
     return [
@@ -1958,10 +2259,186 @@
     `;
   }
 
+  function buildCheckoutPaymentSectionHtml(summary) {
+    const err = state.checkout.errors || {};
+    if (!liveStoreSettings.depositEnabled) {
+      return `
+        <div class="form-field" id="checkout-payment-section">
+          <span class="form-label">طريقة الدفع</span>
+          <div class="payment-cod-box">
+            <span>الدفع عند الاستلام - كاش</span>
+            <span style="font-size:0.74rem;color:#15803d;">معاينة قبل الدفع</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const isDeposit = state.checkout.paymentMethod === 'deposit_50';
+    const channels = ensureValidDepositChannel();
+    const activeChannel =
+      channels.find((c) => c.key === state.checkout.depositMethod) || channels[0];
+
+    const proofBoxHtml = state.checkout.depositProofDataUrl
+      ? `
+        <div class="wall-preview-card">
+          <img src="${escapeHtml(state.checkout.depositProofDataUrl)}" alt="معاينة إسكرين شوت التحويل" class="wall-preview-img" />
+          <div class="wall-preview-bar">
+            <span style="color:#15803d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">✓ تم إرفاق: ${escapeHtml(state.checkout.depositProofName || 'إسكرين شوت التحويل')}</span>
+            <button type="button" data-remove-deposit-proof style="border:0;background:rgba(220,38,38,0.1);color:#dc2626;border-radius:0.5rem;padding:0.25rem 0.65rem;font-size:0.75rem;font-weight:700;cursor:pointer;flex-shrink:0;">حذف الصورة</button>
+          </div>
+        </div>
+      `
+      : `
+        <label for="checkout-deposit-proof" class="proof-upload-dropzone">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" x2="12" y1="3" y2="15" />
+          </svg>
+          <span style="font-size:0.84rem;font-weight:700;">ارفع إسكرين شوت التحويل هنا (مطلوب)</span>
+          <span style="font-size:0.73rem;color:rgba(15,30,54,0.62);">سيصل الإسكرين شوت فوراً مع أوردرك لمراجعته وتأكيد التنفيذ</span>
+        </label>
+        <input id="checkout-deposit-proof" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;" />
+      `;
+
+    const depositPanelHtml = isDeposit
+      ? `
+        <div class="deposit-panel">
+          <div class="deposit-summary-grid">
+            <div class="deposit-stat-box deposit-stat-box--highlight">
+              <span class="deposit-stat-label">قيمة الديبوزت (${summary.depositPercent}%)</span>
+              <span class="deposit-stat-value tabular-nums" data-checkout-deposit-amount>${escapeHtml(formatEgp(summary.depositAmount))}</span>
+            </div>
+            <div class="deposit-stat-box">
+              <span class="deposit-stat-label">المتبقي عند الاستلام (كاش)</span>
+              <span class="deposit-stat-value tabular-nums" data-checkout-remaining-amount>${escapeHtml(formatEgp(summary.remainingAmount))}</span>
+            </div>
+          </div>
+
+          ${
+            channels.length > 1
+              ? `
+            <div>
+              <span class="form-label" style="margin-bottom:0.4rem;">اختر وسيلة التحويل:</span>
+              <div class="deposit-methods-row">
+                ${channels
+                  .map(
+                    (ch) => `
+                  <button
+                    type="button"
+                    class="deposit-channel-pill ${ch.key === activeChannel.key ? 'is-active' : ''}"
+                    data-deposit-channel="${escapeHtml(ch.key)}"
+                    aria-pressed="${ch.key === activeChannel.key}"
+                  >
+                    ${escapeHtml(ch.label)}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+              : ''
+          }
+
+          <div class="deposit-account-box">
+            <div class="deposit-account-info">
+              <span class="deposit-account-label">${escapeHtml(activeChannel.accountLabel)} (${escapeHtml(activeChannel.label)})</span>
+              <span class="deposit-account-value tabular-nums" dir="ltr">${escapeHtml(activeChannel.accountValue)}</span>
+            </div>
+            <button type="button" class="deposit-copy-btn" data-copy-deposit-value="${escapeHtml(activeChannel.accountValue)}">نسخ</button>
+          </div>
+
+          <p class="deposit-instructions-text">${escapeHtml(liveStoreSettings.depositInstructions)}</p>
+
+          <div>
+            <span class="form-label">إثبات التحويل (إسكرين شوت) *</span>
+            ${proofBoxHtml}
+            ${err.depositProof ? `<p class="form-error form-error--light">${escapeHtml(err.depositProof)}</p>` : ''}
+          </div>
+        </div>
+      `
+      : '';
+
+    return `
+      <div class="form-field" id="checkout-payment-section">
+        <span class="form-label">اختر طريقة الدفع</span>
+        <div class="payment-methods-grid">
+          <button
+            type="button"
+            class="payment-option-card ${!isDeposit ? 'is-selected' : ''}"
+            data-payment-method="cod"
+            aria-pressed="${!isDeposit}"
+          >
+            <span class="payment-option-head">
+              <span class="payment-option-title">الدفع عند الاستلام (كاش)</span>
+              <span class="payment-option-badge">معاينة أولاً</span>
+            </span>
+            <span class="payment-option-desc">ادفع المبلغ بالكامل كاش للمندوب بعد معاينة اللوحة</span>
+          </button>
+
+          <button
+            type="button"
+            class="payment-option-card ${isDeposit ? 'is-selected' : ''}"
+            data-payment-method="deposit_50"
+            aria-pressed="${isDeposit}"
+          >
+            <span class="payment-option-head">
+              <span class="payment-option-title">تحويل ديبوزت ${summary.depositPercent}%</span>
+              <span class="payment-option-badge payment-option-badge--accent">أولوية تجهيز</span>
+            </span>
+            <span class="payment-option-desc">حوّل ${summary.depositPercent}% الآن وارفع إسكرين شوت، والباقي عند الاستلام</span>
+          </button>
+        </div>
+
+        ${depositPanelHtml}
+      </div>
+    `;
+  }
+
+  function buildCheckoutSummaryBreakdownHtml(summary) {
+    const isDeposit =
+      liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50';
+    return `
+      <div id="checkout-summary-breakdown" style="border-radius:1rem;background:rgba(243,229,171,0.45);border:1px solid rgba(15,30,54,0.08);padding:0.95rem;font-size:0.825rem;display:flex;flex-direction:column;gap:0.5rem;">
+        <div style="display:flex;justify-content:space-between;color:rgba(15,30,54,0.78);">
+          <span>قيمة اللوحات</span>
+          <strong class="tabular-nums" data-checkout-subtotal>${escapeHtml(formatEgp(summary.subtotal))}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:rgba(15,30,54,0.78);">
+          <span data-checkout-shipping-label>الشحن (${escapeHtml(summary.governorateName)})</span>
+          <strong class="tabular-nums" data-checkout-shipping-fee>${escapeHtml(formatEgp(summary.shippingFee))}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:rgba(15,30,54,0.68);font-size:0.78rem;">
+          <span>مدة التوصيل</span>
+          <span data-checkout-delivery-days>${escapeHtml(summary.deliveryDays)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(15,30,54,0.12);padding-top:0.6rem;font-size:1rem;">
+          <strong>الإجمالي النهائي</strong>
+          <strong data-testid="checkout-total" class="tabular-nums" style="font-size:1.25rem;color:#FF6B2C;">${escapeHtml(formatEgp(summary.total))}</strong>
+        </div>
+        ${
+          isDeposit
+            ? `
+          <div style="border-top:1px dashed rgba(15,30,54,0.16);padding-top:0.55rem;display:flex;flex-direction:column;gap:0.35rem;">
+            <div style="display:flex;justify-content:space-between;color:var(--terracotta);font-weight:700;">
+              <span>ديبوزت مطلوب تحويله الآن (${summary.depositPercent}%)</span>
+              <strong class="tabular-nums">${escapeHtml(formatEgp(summary.depositAmount))}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;color:#15803d;font-weight:700;">
+              <span>المتبقي عند الاستلام (كاش)</span>
+              <strong class="tabular-nums">${escapeHtml(formatEgp(summary.remainingAmount))}</strong>
+            </div>
+          </div>
+        `
+            : ''
+        }
+      </div>
+    `;
+  }
+
   function updateCheckoutGalleryOnly() {
-    const activeItems = state.checkout.directItem
-      ? [state.checkout.directItem]
-      : state.cart;
+    const activeItems = getActiveCheckoutItems();
     const existingMount = document.getElementById('checkout-gallery-mount');
     if (!existingMount) {
       renderCheckoutPage();
@@ -1974,16 +2451,63 @@
     }
   }
 
+  function updateCheckoutPaymentSectionOnly() {
+    const activeItems = getActiveCheckoutItems();
+    const summary = calculateCartSummary(activeItems, state.checkout.governorateId);
+    const existing = document.getElementById('checkout-payment-section');
+    if (existing) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = buildCheckoutPaymentSectionHtml(summary).trim();
+      if (wrap.firstElementChild) {
+        existing.replaceWith(wrap.firstElementChild);
+      }
+    }
+    updateCheckoutDynamicTotals();
+  }
+
+  function updateCheckoutDynamicTotals() {
+    const activeItems = getActiveCheckoutItems();
+    const summary = calculateCartSummary(activeItems, state.checkout.governorateId);
+    const isDeposit =
+      liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50';
+
+    const depEl = document.querySelector('[data-checkout-deposit-amount]');
+    if (depEl) depEl.textContent = formatEgp(summary.depositAmount);
+    const remEl = document.querySelector('[data-checkout-remaining-amount]');
+    if (remEl) remEl.textContent = formatEgp(summary.remainingAmount);
+
+    const existingBreakdown = document.getElementById('checkout-summary-breakdown');
+    if (existingBreakdown) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = buildCheckoutSummaryBreakdownHtml(summary).trim();
+      if (wrap.firstElementChild) {
+        existingBreakdown.replaceWith(wrap.firstElementChild);
+      }
+    }
+
+    const submitBtn = document.getElementById('checkout-submit-btn');
+    if (submitBtn && !state.checkout.isSubmitting) {
+      submitBtn.textContent = isDeposit
+        ? `تأكيد الطلب بديبوزت (${formatEgp(summary.depositAmount)})`
+        : `تأكيد الطلب (${formatEgp(summary.total)})`;
+    }
+  }
+
   function renderCheckoutPage() {
     const containerEl = document.getElementById('view-checkout');
     if (!containerEl) return;
 
     if (state.checkout.receipt) {
       const r = state.checkout.receipt;
+      const isDepositReceipt = r.paymentMethod === 'deposit_50';
       const itemsSummaryText = (r.items || [])
         .map((it) => `• ${it.title} (${it.sizeLabel}) × ${it.quantity}`)
         .join('\n');
-      const waConfirmMsg = `أهلاً متجر أفـــانـيـن، حابب أأكد طلبي رقم ${r.orderCode}\nالاسم: ${r.customerName}\nالموبايل: ${r.phone}\nالعنوان: ${r.governorateName} - ${r.address}\nاللوحات:\n${itemsSummaryText}\nالإجمالي (الدفع عند الاستلام كاش): ${formatEgp(r.total)}`;
+      const paymentWaText = isDepositReceipt
+        ? `طريقة الدفع: تحويل ديبوزت (${formatEgp(r.depositAmount)}) عبر ${DEPOSIT_CHANNEL_LABELS[r.depositMethod] || 'تحويل إلكتروني'} (تم إرفاق الإسكرين شوت في الموقع)\nالمتبقي عند الاستلام كاش: ${formatEgp(r.remainingAmount)}\nالإجمالي: ${formatEgp(r.total)}`
+        : `الإجمالي (الدفع عند الاستلام كاش): ${formatEgp(r.total)}`;
+
+      const waConfirmMsg = `أهلاً متجر أفـــانـيـن، حابب أأكد طلبي رقم ${r.orderCode}\nالاسم: ${r.customerName}\nالموبايل: ${r.phone}\nالعنوان: ${r.governorateName} - ${r.address}\nاللوحات:\n${itemsSummaryText}\n${paymentWaText}`;
       const waConfirmUrl = buildStoreWhatsAppUrl(waConfirmMsg);
 
       containerEl.innerHTML = `
@@ -1992,14 +2516,26 @@
             <span style="display:inline-block;padding:0.3rem 0.9rem;border-radius:9999px;background:rgba(243,229,171,0.65);color:var(--navy-royal);font-size:0.78rem;font-weight:700;margin-bottom:0.75rem;">تم تأكيد طلبك وحفظه بنجاح</span>
             <h1 style="margin:0;font-size:1.5rem;font-weight:700;">شكراً يا ${escapeHtml(r.customerName)}!</h1>
             <p style="margin:0.5rem 0 1.5rem;font-size:0.9rem;color:rgba(15,30,54,0.75);line-height:1.7;">
-              فريقنا هيراجع طلبك ويتواصل معاك على <strong class="tabular-nums" dir="ltr" style="color:var(--terracotta);">${escapeHtml(r.phone)}</strong> لتأكيد ميعاد الشحن.
+              ${
+                isDepositReceipt
+                  ? `استلمنا طلبك وإسكرين شوت تحويل الديبوزت، وفريقنا هيراجع التحويل ويتواصل معاك على <strong class="tabular-nums" dir="ltr" style="color:var(--terracotta);">${escapeHtml(r.phone)}</strong>.`
+                  : `فريقنا هيراجع طلبك ويتواصل معاك على <strong class="tabular-nums" dir="ltr" style="color:var(--terracotta);">${escapeHtml(r.phone)}</strong> لتأكيد ميعاد الشحن.`
+              }
             </p>
             <div style="border-radius:1rem;background:#FAF6EE;border:1px solid rgba(15,30,54,0.1);padding:1.1rem;text-align:right;font-size:0.85rem;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.25rem;">
               <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">كود الطلب:</span><strong class="tabular-nums" style="color:var(--terracotta);">${escapeHtml(r.orderCode)}</strong></div>
               <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">المحافظة:</span><strong>${escapeHtml(r.governorateName)}</strong></div>
               <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">مدة التوصيل المتوقعة:</span><strong>${escapeHtml(r.deliveryDays)}</strong></div>
-              <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">طريقة الدفع:</span><strong>الدفع عند الاستلام (كاش)</strong></div>
-              <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(15,30,54,0.12);padding-top:0.6rem;font-size:1.05rem;"><strong>الإجمالي المطلوب:</strong><strong class="tabular-nums" style="color:var(--terracotta);">${escapeHtml(formatEgp(r.total))}</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span style="color:rgba(15,30,54,0.65);">طريقة الدفع:</span><strong>${isDepositReceipt ? 'تحويل ديبوزت + الباقي عند الاستلام' : 'الدفع عند الاستلام (كاش)'}</strong></div>
+              ${
+                isDepositReceipt
+                  ? `
+                <div style="display:flex;justify-content:space-between;color:var(--terracotta);"><span>الديبوزت المحوّل (قيد المراجعة):</span><strong class="tabular-nums">${escapeHtml(formatEgp(r.depositAmount))}</strong></div>
+                <div style="display:flex;justify-content:space-between;color:#15803d;"><span>المتبقي عند الاستلام (كاش):</span><strong class="tabular-nums">${escapeHtml(formatEgp(r.remainingAmount))}</strong></div>
+              `
+                  : ''
+              }
+              <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(15,30,54,0.12);padding-top:0.6rem;font-size:1.05rem;"><strong>الإجمالي الكلي:</strong><strong class="tabular-nums" style="color:var(--terracotta);">${escapeHtml(formatEgp(r.total))}</strong></div>
             </div>
 
             <div style="display:flex;flex-direction:column;gap:0.65rem;">
@@ -2020,9 +2556,7 @@
       return;
     }
 
-    const activeItems = state.checkout.directItem
-      ? [state.checkout.directItem]
-      : state.cart;
+    const activeItems = getActiveCheckoutItems();
 
     if (activeItems.length === 0) {
       const browseTarget = STANDALONE_TRIPTYCH ? 'featured-triptych' : 'catalog';
@@ -2041,9 +2575,9 @@
     }
 
     const summary = calculateCartSummary(activeItems, state.checkout.governorateId);
-    const selectedGov =
-      GOVERNORATES.find((g) => g.id === state.checkout.governorateId) ?? GOVERNORATES[0];
     const err = state.checkout.errors;
+    const isDeposit =
+      liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50';
 
     containerEl.innerHTML = `
       <div class="container">
@@ -2080,9 +2614,11 @@
                 <label for="checkout-gov" class="form-label">المحافظة</label>
                 <select id="checkout-gov" class="form-input-light">
                   ${GOVERNORATES.map(
-                    (g) => `<option value="${escapeHtml(g.id)}" ${g.id === state.checkout.governorateId ? 'selected' : ''}>${escapeHtml(g.name)}</option>`
+                    (g) =>
+                      `<option value="${escapeHtml(g.id)}" ${g.id === state.checkout.governorateId ? 'selected' : ''}>${escapeHtml(g.name)}</option>`
                   ).join('')}
                 </select>
+                ${err.governorateId ? `<p class="form-error form-error--light">${escapeHtml(err.governorateId)}</p>` : ''}
               </div>
             </div>
 
@@ -2092,18 +2628,18 @@
               ${err.address ? `<p class="form-error form-error--light">${escapeHtml(err.address)}</p>` : ''}
             </div>
 
-            <div class="form-field">
-              <span class="form-label">طريقة الدفع</span>
-              <div class="payment-cod-box">
-                <span>الدفع عند الاستلام - كاش</span>
-                <span style="font-size:0.74rem;color:#15803d;">معاينة قبل الدفع</span>
-              </div>
-            </div>
+            ${buildCheckoutPaymentSectionHtml(summary)}
 
             ${state.checkout.submitError ? `<p class="form-error form-error--light" style="margin-bottom:0.75rem;">${escapeHtml(state.checkout.submitError)}</p>` : ''}
 
-            <button type="submit" class="btn-orange-solid" ${state.checkout.isSubmitting ? 'disabled style="width:100%;min-height:52px;font-size:1rem;margin-top:0.5rem;opacity:0.7;cursor:wait;"' : 'style="width:100%;min-height:52px;font-size:1rem;margin-top:0.5rem;"'}>
-              ${state.checkout.isSubmitting ? 'جاري تسجيل طلبك...' : `تأكيد الطلب (${escapeHtml(formatEgp(summary.total))})`}
+            <button id="checkout-submit-btn" type="submit" class="btn-orange-solid" ${state.checkout.isSubmitting ? 'disabled style="width:100%;min-height:52px;font-size:1rem;margin-top:0.5rem;opacity:0.7;cursor:wait;"' : 'style="width:100%;min-height:52px;font-size:1rem;margin-top:0.5rem;"'}>
+              ${
+                state.checkout.isSubmitting
+                  ? 'جاري تسجيل طلبك...'
+                  : isDeposit
+                    ? `تأكيد الطلب بديبوزت (${escapeHtml(formatEgp(summary.depositAmount))})`
+                    : `تأكيد الطلب (${escapeHtml(formatEgp(summary.total))})`
+              }
             </button>
           </form>
 
@@ -2117,34 +2653,26 @@
                     <div style="display:flex;align-items:center;gap:0.6rem;min-width:0;">
                       <img src="${escapeHtml(item.image)}" alt="" data-fallback-prod-id="${escapeHtml(item.productId)}" loading="lazy" decoding="async" style="width:3rem;height:3rem;border-radius:0.6rem;object-fit:cover;flex-shrink:0;" />
                       <div style="min-width:0;">
-                        <p style="margin:0;font-weight:700;">${escapeHtml(item.title)} × ${item.quantity}</p>
+                        <p style="margin:0;font-weight:700;">${escapeHtml(item.title)} × <span data-direct-title-qty>${item.quantity}</span></p>
                         <p style="margin:0;font-size:0.75rem;color:rgba(15,30,54,0.65);">المقاس: ${escapeHtml(item.sizeLabel)}</p>
                         ${
                           state.checkout.directItem
                             ? `<div style="display:inline-flex;align-items:center;gap:0.3rem;margin-top:0.4rem;border-radius:0.6rem;background:var(--vanilla-main);border:1px solid rgba(15,30,54,0.12);padding:2px;">
                                 <button type="button" data-direct-qty-delta="1" aria-label="زيادة الكمية" style="width:28px;height:28px;border:0;border-radius:0.45rem;background:#ffffff;font-weight:700;cursor:pointer;">+</button>
-                                <span class="tabular-nums" style="min-width:22px;text-align:center;font-size:0.8rem;font-weight:700;">${item.quantity}</span>
-                                <button type="button" data-direct-qty-delta="-1" aria-label="تقليل الكمية" ${item.quantity <= 1 ? 'disabled style="width:28px;height:28px;border:0;background:transparent;color:rgba(15,30,54,0.35);font-weight:700;cursor:not-allowed;"' : 'style="width:28px;height:28px;border:0;border-radius:0.45rem;background:#ffffff;font-weight:700;cursor:pointer;"'}>-</button>
+                                <span data-direct-qty-value class="tabular-nums" style="min-width:22px;text-align:center;font-size:0.8rem;font-weight:700;">${item.quantity}</span>
+                                <button type="button" data-direct-qty-delta="-1" data-direct-qty-dec aria-label="تقليل الكمية" ${item.quantity <= 1 ? 'disabled style="width:28px;height:28px;border:0;background:transparent;color:rgba(15,30,54,0.35);font-weight:700;cursor:not-allowed;"' : 'style="width:28px;height:28px;border:0;border-radius:0.45rem;background:#ffffff;font-weight:700;cursor:pointer;"'}>-</button>
                               </div>`
                             : ''
                         }
                       </div>
                     </div>
-                    <strong class="tabular-nums">${escapeHtml(formatEgp(item.unitPrice * item.quantity))}</strong>
+                    <strong class="tabular-nums" data-direct-line-total>${escapeHtml(formatEgp(item.unitPrice * item.quantity))}</strong>
                   </div>`
                 )
                 .join('')}
             </div>
 
-            <div style="border-radius:1rem;background:rgba(243,229,171,0.45);border:1px solid rgba(15,30,54,0.08);padding:0.95rem;font-size:0.825rem;display:flex;flex-direction:column;gap:0.5rem;">
-              <div style="display:flex;justify-content:space-between;color:rgba(15,30,54,0.78);"><span>قيمة اللوحات</span><strong class="tabular-nums">${escapeHtml(formatEgp(summary.subtotal))}</strong></div>
-              <div style="display:flex;justify-content:space-between;color:rgba(15,30,54,0.78);"><span>الشحن (${escapeHtml(selectedGov.name)})</span><strong class="tabular-nums">${escapeHtml(formatEgp(summary.shippingFee))}</strong></div>
-              <div style="display:flex;justify-content:space-between;color:rgba(15,30,54,0.68);font-size:0.78rem;"><span>مدة التوصيل</span><span>${escapeHtml(summary.deliveryDays)}</span></div>
-              <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(15,30,54,0.12);padding-top:0.6rem;font-size:1rem;">
-                <strong>الإجمالي النهائي</strong>
-                <strong data-testid="checkout-total" class="tabular-nums" style="font-size:1.25rem;color:#FF6B2C;">${escapeHtml(formatEgp(summary.total))}</strong>
-              </div>
-            </div>
+            ${buildCheckoutSummaryBreakdownHtml(summary)}
           </div>
         </div>
       </div>
@@ -2159,7 +2687,6 @@
     if (!containerEl) return;
 
     if (state.customOrder.submitted) {
-      // FIX #8: Include uploaded wall photo URL in the WhatsApp confirmation message when available
       const wallPhotoLine = state.customOrder.uploadedWallPhotoUrl
         ? `\nصورة الحائط المرفوعة: ${state.customOrder.uploadedWallPhotoUrl}`
         : '';
@@ -2270,10 +2797,12 @@
 
     if (found) {
       const isCancelled = found.status === 'cancelled';
+      const isDepositOrder = found.payment_method === 'deposit_50';
       const currentStepIdx = ORDER_TRACK_STEPS.findIndex((s) => s.key === found.status);
       const activeIdx = currentStepIdx >= 0 ? currentStepIdx : 0;
       const matchedGov = GOVERNORATES.find((g) => g.name === found.governorate_name);
-      const deliveryDays = found.delivery_days || (matchedGov ? matchedGov.deliveryDays : '2–4 أيام عمل');
+      const deliveryDays =
+        found.delivery_days || (matchedGov ? matchedGov.deliveryDays : '2–4 أيام عمل');
 
       const statusBlockHtml = isCancelled
         ? `
@@ -2285,7 +2814,8 @@
         : `
           <div class="track-stepper">
             ${ORDER_TRACK_STEPS.map((st, idx) => {
-              const isDone = idx < activeIdx || (found.status === 'delivered' && idx === activeIdx);
+              const isDone =
+                idx < activeIdx || (found.status === 'delivered' && idx === activeIdx);
               const isCurrent = idx === activeIdx && found.status !== 'delivered';
               const cls = isDone ? 'is-done' : isCurrent ? 'is-current' : '';
               return `
@@ -2300,6 +2830,29 @@
             }).join('')}
           </div>
         `;
+
+      const depositTrackHtml = isDepositOrder
+        ? `
+          <div style="margin-top:1rem;padding:0.85rem 1rem;border-radius:0.95rem;background:#FAF6EE;border:1px solid rgba(255,107,44,0.22);font-size:0.82rem;display:flex;flex-direction:column;gap:0.45rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+              <strong style="color:var(--navy-royal);">حالة الديبوزت المحوّل:</strong>
+              ${
+                found.deposit_verified
+                  ? '<span class="deposit-badge-verified">✓ تم تأكيد استلام الديبوزت</span>'
+                  : '<span class="deposit-badge-pending">قيد مراجعة إسكرين شوت التحويل</span>'
+              }
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:rgba(15,30,54,0.68);">قيمة الديبوزت:</span>
+              <strong class="tabular-nums" style="color:var(--terracotta);">${escapeHtml(formatEgp(found.deposit_amount))}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:rgba(15,30,54,0.68);">المتبقي عند الاستلام (كاش):</span>
+              <strong class="tabular-nums" style="color:#15803d;">${escapeHtml(formatEgp(found.remaining_amount))}</strong>
+            </div>
+          </div>
+        `
+        : '';
 
       const itemsListHtml =
         Array.isArray(found.items) && found.items.length > 0
@@ -2321,7 +2874,7 @@
           : '';
 
       const waTrackUrl = buildStoreWhatsAppUrl(
-        `أهلاً أفـــانـيـن، بستفسر عن حالة طلبي رقم ${found.order_code} المسجل برقم ${state.tracking.phone}`
+        `أهلاً أفـــانـيـن، بستفسر عن حالة طلبي رقم ${found.order_code} المسجل برقم ${normalizeEgyptianPhone(state.tracking.phone)}`
       );
 
       resultHtml = `
@@ -2332,12 +2885,13 @@
               <div class="tabular-nums" style="font-size:1.15rem;font-weight:700;color:var(--terracotta);">${escapeHtml(found.order_code)}</div>
             </div>
             <div style="text-align:left;">
-              <span style="font-size:0.74rem;font-weight:700;color:rgba(15,30,54,0.6);">الإجمالي (كاش)</span>
-              <div class="tabular-nums" style="font-size:1.05rem;font-weight:700;color:var(--navy-royal);">${escapeHtml(formatEgp(found.total_amount))}</div>
+              <span style="font-size:0.74rem;font-weight:700;color:rgba(15,30,54,0.6);">${isDepositOrder ? 'المتبقي عند الاستلام' : 'الإجمالي (كاش)'}</span>
+              <div class="tabular-nums" style="font-size:1.05rem;font-weight:700;color:var(--navy-royal);">${escapeHtml(formatEgp(isDepositOrder ? found.remaining_amount : found.total_amount))}</div>
             </div>
           </div>
 
           ${statusBlockHtml}
+          ${depositTrackHtml}
           ${itemsListHtml}
 
           <div style="margin-top:1.15rem;padding-top:1rem;border-top:1px solid rgba(15,30,54,0.1);font-size:0.825rem;display:flex;flex-direction:column;gap:0.45rem;">
@@ -2391,7 +2945,9 @@
   }
 
   async function handleTrackLookup() {
-    const cleanCode = String(state.tracking.orderCode || '').trim().toUpperCase();
+    const cleanCode = normalizeArabicDigits(state.tracking.orderCode || '')
+      .trim()
+      .toUpperCase();
     const cleanPhone = normalizeEgyptianPhone(state.tracking.phone);
 
     if (!cleanCode || !/^AFN-\d{3,}$/.test(cleanCode)) {
@@ -2414,6 +2970,7 @@
       return;
     }
 
+    state.tracking.orderCode = cleanCode;
     state.tracking.isLoading = true;
     state.tracking.error = '';
     renderTrackPage();
@@ -2425,7 +2982,8 @@
       });
       state.tracking.isLoading = false;
       if (error || !data) {
-        state.tracking.error = 'لم يتم العثور على طلب مطابق لهذا الكود ورقم الموبايل. تأكد من البيانات أو تواصل معنا على واتساب.';
+        state.tracking.error =
+          'لم يتم العثور على طلب مطابق لهذا الكود ورقم الموبايل. تأكد من البيانات أو تواصل معنا على واتساب.';
         state.tracking.foundOrder = null;
       } else {
         state.tracking.foundOrder = data;
@@ -2589,6 +3147,54 @@
         return;
       }
 
+      const copyDepositBtn = target.closest('[data-copy-deposit-value]');
+      if (copyDepositBtn) {
+        const val = copyDepositBtn.getAttribute('data-copy-deposit-value') || '';
+        const setCopied = () => {
+          copyDepositBtn.textContent = '✓ تم النسخ';
+          window.setTimeout(() => {
+            if (document.body.contains(copyDepositBtn)) {
+              copyDepositBtn.textContent = 'نسخ';
+            }
+          }, 1800);
+        };
+        if (val && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(val).then(setCopied).catch(setCopied);
+        } else {
+          setCopied();
+        }
+        return;
+      }
+
+      const payMethodBtn = target.closest('[data-payment-method]');
+      if (payMethodBtn) {
+        const nextMethod = payMethodBtn.getAttribute('data-payment-method');
+        if (nextMethod === 'cod' || nextMethod === 'deposit_50') {
+          state.checkout.paymentMethod = nextMethod;
+          if (state.checkout.errors.depositProof) {
+            delete state.checkout.errors.depositProof;
+          }
+          updateCheckoutPaymentSectionOnly();
+        }
+        return;
+      }
+
+      const depositChannelBtn = target.closest('[data-deposit-channel]');
+      if (depositChannelBtn) {
+        const ch = depositChannelBtn.getAttribute('data-deposit-channel');
+        if (ch) {
+          state.checkout.depositMethod = ch;
+          updateCheckoutPaymentSectionOnly();
+        }
+        return;
+      }
+
+      if (target.closest('[data-remove-deposit-proof]')) {
+        resetDepositUploadState();
+        updateCheckoutPaymentSectionOnly();
+        return;
+      }
+
       if (target.closest('[data-open-cart]')) {
         navigateTo('cart');
         return;
@@ -2632,7 +3238,8 @@
       if (target.closest('#checkout-back-btn')) {
         if (state.checkout.directItem) {
           const backTarget =
-            STANDALONE_TRIPTYCH && state.checkout.directItem.productId === STANDALONE_TRIPTYCH.id
+            STANDALONE_TRIPTYCH &&
+            state.checkout.directItem.productId === STANDALONE_TRIPTYCH.id
               ? 'featured-triptych'
               : 'catalog';
           state.checkout.directItem = null;
@@ -2650,6 +3257,7 @@
         state.checkout.receipt = null;
         state.checkout.errors = {};
         state.checkout.submitError = '';
+        resetDepositUploadState();
         const cartSummary = calculateCartSummary(state.cart, state.checkout.governorateId);
         PixelTracker.track('InitiateCheckout', {
           content_ids: state.cart.map((i) => i.productId),
@@ -2675,16 +3283,18 @@
 
       const slideThumb = target.closest('[data-checkout-slide-idx]');
       if (slideThumb) {
-        state.checkout.galleryIndex = Number(slideThumb.getAttribute('data-checkout-slide-idx')) || 0;
+        state.checkout.galleryIndex =
+          Number(slideThumb.getAttribute('data-checkout-slide-idx')) || 0;
         updateCheckoutGalleryOnly();
         return;
       }
 
       const galleryItemBtn = target.closest('[data-checkout-gallery-item]');
       if (galleryItemBtn) {
-        state.checkout.galleryItemIndex = Number(galleryItemBtn.getAttribute('data-checkout-gallery-item')) || 0;
+        state.checkout.galleryItemIndex =
+          Number(galleryItemBtn.getAttribute('data-checkout-gallery-item')) || 0;
         state.checkout.galleryIndex = 0;
-        renderCheckoutPage();
+        updateCheckoutGalleryOnly();
         return;
       }
 
@@ -2705,7 +3315,10 @@
       const detailQtyBtn = target.closest('[data-detail-qty-delta]');
       if (detailQtyBtn) {
         const delta = Number(detailQtyBtn.getAttribute('data-detail-qty-delta')) || 0;
-        state.productDetailQty = Math.max(1, Math.min(20, (Number(state.productDetailQty) || 1) + delta));
+        state.productDetailQty = Math.max(
+          1,
+          Math.min(20, (Number(state.productDetailQty) || 1) + delta)
+        );
         renderProductPage();
         return;
       }
@@ -2713,11 +3326,27 @@
       const directQtyBtn = target.closest('[data-direct-qty-delta]');
       if (directQtyBtn && state.checkout.directItem) {
         const delta = Number(directQtyBtn.getAttribute('data-direct-qty-delta')) || 0;
-        state.checkout.directItem.quantity = Math.max(
+        const nextQty = Math.max(
           1,
           Math.min(20, (Number(state.checkout.directItem.quantity) || 1) + delta)
         );
-        renderCheckoutPage();
+        state.checkout.directItem.quantity = nextQty;
+        const qtyValEl = document.querySelector('[data-direct-qty-value]');
+        if (qtyValEl) qtyValEl.textContent = String(nextQty);
+        const titleQtyEl = document.querySelector('[data-direct-title-qty]');
+        if (titleQtyEl) titleQtyEl.textContent = String(nextQty);
+        const lineTotalEl = document.querySelector('[data-direct-line-total]');
+        if (lineTotalEl) {
+          lineTotalEl.textContent = formatEgp(state.checkout.directItem.unitPrice * nextQty);
+        }
+        const decBtn = document.querySelector('[data-direct-qty-dec]');
+        if (decBtn instanceof HTMLButtonElement) {
+          decBtn.disabled = nextQty <= 1;
+          decBtn.style.background = nextQty <= 1 ? 'transparent' : '#ffffff';
+          decBtn.style.color = nextQty <= 1 ? 'rgba(15,30,54,0.35)' : 'var(--navy-royal)';
+          decBtn.style.cursor = nextQty <= 1 ? 'not-allowed' : 'pointer';
+        }
+        updateCheckoutDynamicTotals();
         return;
       }
 
@@ -2744,7 +3373,7 @@
       const addBtn = target.closest('[data-add-product]');
       if (addBtn) {
         const id = addBtn.getAttribute('data-add-product');
-        const product = findProduct(id);
+        const product = findProduct(id, true);
         if (!product) return;
         const cfg = state.cardConfigs[id] ?? { sizeId: product.defaultSizeId };
         const qty = addBtn.getAttribute('data-from-detail') === '1' ? state.productDetailQty : 1;
@@ -2763,10 +3392,11 @@
       const orderProdBtn = target.closest('[data-order-product]');
       if (orderProdBtn) {
         const id = orderProdBtn.getAttribute('data-order-product');
-        const product = findProduct(id);
+        const product = findProduct(id, true);
         if (!product) return;
         const cfg = state.cardConfigs[id] ?? { sizeId: product.defaultSizeId };
-        const qty = orderProdBtn.getAttribute('data-from-detail') === '1' ? state.productDetailQty : 1;
+        const qty =
+          orderProdBtn.getAttribute('data-from-detail') === '1' ? state.productDetailQty : 1;
         orderNow(product, cfg.sizeId, qty);
         return;
       }
@@ -2784,7 +3414,7 @@
         );
         if (reel) {
           closeOverlay('reel');
-          const prod = findProduct(reel.productId);
+          const prod = findProduct(reel.productId, false);
           if (prod) orderNow(prod, reel.sizeId || prod.defaultSizeId);
         }
         return;
@@ -2955,14 +3585,32 @@
       const t = e.target;
       if (t instanceof HTMLSelectElement && t.id === 'checkout-gov') {
         state.checkout.governorateId = t.value;
-        renderCheckoutPage();
+        updateCheckoutDynamicTotals();
+        return;
+      }
+      if (t instanceof HTMLInputElement && t.id === 'checkout-deposit-proof') {
+        const file = t.files && t.files[0];
+        if (!file) return;
+        try {
+          const { dataUrl, blob } = await compressImageFile(file, 1400);
+          state.checkout.depositProofDataUrl = dataUrl;
+          state.checkout.depositProofBlob = blob;
+          state.checkout.depositProofName = file.name;
+          state.checkout.uploadedProofPath = '';
+          delete state.checkout.errors.depositProof;
+          state.checkout.submitError = '';
+        } catch (err) {
+          state.checkout.errors.depositProof =
+            err instanceof Error ? err.message : 'تعذر قراءة صورة التحويل';
+        }
+        updateCheckoutPaymentSectionOnly();
         return;
       }
       if (t instanceof HTMLInputElement && t.id === 'custom-wall-photo') {
         const file = t.files && t.files[0];
         if (!file) return;
         try {
-          const { dataUrl, blob } = await compressWallImageFile(file);
+          const { dataUrl, blob } = await compressImageFile(file, 1100);
           state.customOrder.wallPhotoDataUrl = dataUrl;
           state.customOrder.wallPhotoBlob = blob;
           state.customOrder.wallPhotoName = file.name;
@@ -2983,12 +3631,20 @@
         e.preventDefault();
         if (state.checkout.isSubmitting) return;
 
+        const effectivePaymentMethod =
+          liveStoreSettings.depositEnabled && state.checkout.paymentMethod === 'deposit_50'
+            ? 'deposit_50'
+            : 'cod';
+
         const validation = validateCheckoutForm({
           name: state.checkout.name,
           phone: state.checkout.phone,
           governorateId: state.checkout.governorateId,
           address: state.checkout.address,
-          paymentMethod: 'cod',
+          paymentMethod: effectivePaymentMethod,
+          hasDepositProof: Boolean(
+            state.checkout.depositProofBlob || state.checkout.uploadedProofPath
+          ),
         });
 
         if (!validation.valid) {
@@ -2998,15 +3654,14 @@
           return;
         }
 
-        const activeItems = state.checkout.directItem
-          ? [state.checkout.directItem]
-          : state.cart;
+        const activeItems = getActiveCheckoutItems();
         const summary = calculateCartSummary(activeItems, state.checkout.governorateId);
         const gov =
           GOVERNORATES.find((g) => g.id === state.checkout.governorateId) ?? GOVERNORATES[0];
 
         if (!supabaseClient) {
-          state.checkout.submitError = 'تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت وأعد المحاولة.';
+          state.checkout.submitError =
+            'تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت وأعد المحاولة.';
           renderCheckoutPage();
           return;
         }
@@ -3017,6 +3672,29 @@
         renderCheckoutPage();
 
         try {
+          let uploadedProofPath = state.checkout.uploadedProofPath || '';
+          if (
+            effectivePaymentMethod === 'deposit_50' &&
+            !uploadedProofPath &&
+            state.checkout.depositProofBlob
+          ) {
+            const proofFileName = `dep_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
+            const { error: proofUploadErr } = await supabaseClient.storage
+              .from('deposit-proofs')
+              .upload(proofFileName, state.checkout.depositProofBlob, {
+                contentType: 'image/jpeg',
+                upsert: false,
+              });
+            if (proofUploadErr) {
+              throw new Error(
+                'تعذر رفع إسكرين شوت التحويل، تأكد من الإنترنت أو جرّب صورة أصغر.'
+              );
+            }
+            uploadedProofPath = proofFileName;
+            // Cache path to prevent orphan duplicate uploads if RPC retries
+            state.checkout.uploadedProofPath = proofFileName;
+          }
+
           const rpcItems = activeItems.map((it) => ({
             product_id: it.productId,
             size: it.sizeLabelRaw || it.sizeLabel,
@@ -3029,6 +3707,11 @@
             p_governorate_id: gov.id,
             p_address: state.checkout.address.trim(),
             p_items: rpcItems,
+            p_payment_method: effectivePaymentMethod,
+            p_deposit_method:
+              effectivePaymentMethod === 'deposit_50' ? state.checkout.depositMethod : '',
+            p_deposit_proof_path:
+              effectivePaymentMethod === 'deposit_50' ? uploadedProofPath : '',
           });
 
           state.checkout.isSubmitting = false;
@@ -3043,6 +3726,13 @@
           const officialCode = data.order_code || 'AFN-1001';
           const officialTotal = Number(data.total_amount ?? summary.total);
           const officialGovName = data.governorate_name || gov.name;
+          const officialDeliveryDays = data.delivery_days || summary.deliveryDays;
+          const officialDeposit = Number(
+            data.deposit_amount ?? (effectivePaymentMethod === 'deposit_50' ? summary.depositAmount : 0)
+          );
+          const officialRemaining = Number(
+            data.remaining_amount ?? Math.max(0, officialTotal - officialDeposit)
+          );
 
           PixelTracker.track('Purchase', {
             content_ids: activeItems.map((i) => i.productId),
@@ -3059,10 +3749,16 @@
             governorateName: officialGovName,
             address: state.checkout.address.trim(),
             items: activeItems.map((it) => ({ ...it })),
-            paymentMethod: 'cod',
+            paymentMethod: data.payment_method || effectivePaymentMethod,
+            depositMethod: data.deposit_method || state.checkout.depositMethod,
+            depositAmount: officialDeposit,
+            remainingAmount: officialRemaining,
             total: officialTotal,
-            deliveryDays: summary.deliveryDays,
+            deliveryDays: officialDeliveryDays,
           };
+
+          resetDepositUploadState();
+          state.checkout.paymentMethod = 'cod';
 
           if (state.checkout.directItem) {
             state.checkout.directItem = null;
@@ -3074,7 +3770,10 @@
           navigateTo('checkout');
         } catch (err) {
           state.checkout.isSubmitting = false;
-          state.checkout.submitError = 'حدث خطأ في الاتصال بالخادم، يرجى إعادة المحاولة.';
+          state.checkout.submitError =
+            err instanceof Error
+              ? err.message
+              : 'حدث خطأ في الاتصال بالخادم، يرجى إعادة المحاولة.';
           renderCheckoutPage();
         }
       }
@@ -3108,8 +3807,8 @@
         renderCustomPage();
 
         try {
-          let uploadedWallUrl = '';
-          if (state.customOrder.wallPhotoBlob) {
+          let uploadedWallUrl = state.customOrder.uploadedWallPhotoUrl || '';
+          if (!uploadedWallUrl && state.customOrder.wallPhotoBlob) {
             const fileName = `wall_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.jpg`;
             const { error: uploadErr } = await supabaseClient.storage
               .from('wall-uploads')
@@ -3118,12 +3817,16 @@
                 upsert: false,
               });
             if (uploadErr) {
-              throw new Error('تعذر رفع صورة الحائط، جرّب إرسال الطلب بدون الصورة أو بصورة أصغر.');
+              throw new Error(
+                'تعذر رفع صورة الحائط، جرّب إرسال الطلب بدون الصورة أو بصورة أصغر.'
+              );
             }
             const { data: pubData } = supabaseClient.storage
               .from('wall-uploads')
               .getPublicUrl(fileName);
             uploadedWallUrl = pubData ? pubData.publicUrl : '';
+            // Cache URL to avoid duplicate uploads on retry
+            state.customOrder.uploadedWallPhotoUrl = uploadedWallUrl;
           }
 
           const { data, error } = await supabaseClient.rpc('submit_custom_request', {
@@ -3162,7 +3865,8 @@
           navigateTo('custom');
         } catch (err) {
           state.customOrder.isSubmitting = false;
-          state.customOrder.error = err instanceof Error ? err.message : 'حدث خطأ أثناء إرسال الطلب.';
+          state.customOrder.error =
+            err instanceof Error ? err.message : 'حدث خطأ أثناء إرسال الطلب.';
           renderCustomPage();
         }
       }
